@@ -1,0 +1,5 @@
+import { createNavigation } from 'next-intl/navigation';
+import { routing } from './routing';
+
+// Locale-aware versions of the Next.js navigation APIs, use these for internal links.
+export const { Link, redirect, usePathname, useRouter, getPathname } = createNavigation(routing);

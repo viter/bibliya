@@ -1,11 +1,13 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import Image from 'next/image';
 import { MoonIcon, SunIcon } from 'lucide-react';
 import { useMounted } from '@/lib/useMounted';
 
 export default function ThemeSwitch() {
+  const t = useTranslations('Nav');
   const mounted = useMounted();
   const { setTheme, resolvedTheme } = useTheme();
 
@@ -29,7 +31,7 @@ export default function ThemeSwitch() {
       type="button"
       className="flex w-8 h-8 bg-secondary items-center justify-center rounded-full hover:bg-accent hover:cursor-pointer"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      title="Тема"
+      title={t('theme')}
     >
       {isDark ? (
         <SunIcon className="h-5 w-5 text-foreground" />

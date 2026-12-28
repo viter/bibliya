@@ -1,12 +1,16 @@
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { Locale } from '@/i18n/config';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const evangelieFont = await readFile(join(process.cwd(), 'src/lib/fonts/Evangelie.ttf'));
 
-export function renderOgImage(title: string, subtitle: string): ImageResponse {
+export function renderOgImage(title: string, subtitle: string, locale: Locale): ImageResponse {
+  // The Evangelie font lacks most Latin letters; other languages use the built-in default font.
+  const hasEvangelie = locale === 'uk';
+
   return new ImageResponse(
     (
       <div
@@ -19,7 +23,7 @@ export function renderOgImage(title: string, subtitle: string): ImageResponse {
           justifyContent: 'center',
           background: '#faf6ee',
           color: '#3b2a1a',
-          fontFamily: 'Evangelie',
+          ...(hasEvangelie && { fontFamily: 'Evangelie' }),
           textAlign: 'center',
           padding: 80,
         }}
@@ -30,7 +34,9 @@ export function renderOgImage(title: string, subtitle: string): ImageResponse {
     ),
     {
       ...OG_SIZE,
-      fonts: [{ name: 'Evangelie', data: evangelieFont, style: 'normal', weight: 400 }],
+      ...(hasEvangelie && {
+        fonts: [{ name: 'Evangelie', data: evangelieFont, style: 'normal', weight: 400 }],
+      }),
     },
   );
 }

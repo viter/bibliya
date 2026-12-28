@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,7 @@ function setConsent(value: Consent) {
 }
 
 export function CookieConsent() {
+  const t = useTranslations('Cookies');
   const consent = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const choose = (value: Consent) => {
@@ -46,15 +48,14 @@ export function CookieConsent() {
       {consent === null && (
         <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col gap-3 border-t border-border bg-card p-4 shadow-2xl sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-card-foreground">
-            Цей сайт використовує аналітичні cookie-файли для покращення роботи сайту. Ви можете
-            прийняти або відхилити їх використання.
+            {t('text')}
           </p>
           <div className="flex shrink-0 gap-2">
             <Button variant="outline" size="sm" onClick={() => choose('denied')}>
-              Відхилити
+              {t('decline')}
             </Button>
             <Button size="sm" onClick={() => choose('granted')}>
-              Прийняти
+              {t('accept')}
             </Button>
           </div>
         </div>

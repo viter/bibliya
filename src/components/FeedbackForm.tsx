@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState, useTransition, type FormEvent } from 'react';
 import Script from 'next/script';
 import { Input } from '@/components/ui/input';
@@ -32,6 +33,9 @@ declare global {
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 export default function FeedbackForm() {
+  const t = useTranslations('Feedback');
+  const tCommon = useTranslations('Common');
+  const locale = useLocale();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -49,7 +53,7 @@ export default function FeedbackForm() {
     if (!window.turnstile || !widgetRef.current || widgetId.current) return;
     widgetId.current = window.turnstile.render(widgetRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
-      language: 'uk',
+      language: locale,
       callback: setToken,
       'expired-callback': () => setToken(''),
       'error-callback': () => setToken(''),
@@ -64,13 +68,13 @@ export default function FeedbackForm() {
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!token) {
-      setError('Підтвердіть, що ви не робот.');
+      setError(t('errors.confirmHuman'));
       return;
     }
     startTransition(async () => {
       const result = await sendFeedback({ name, email, message, website, startedAt, token });
       if (result.error) {
-        setError(result.error);
+        setError(t(`errors.${result.error}`));
         resetWidget();
         return;
       }
@@ -81,11 +85,11 @@ export default function FeedbackForm() {
   if (sent) {
     return (
       <div className="p-4">
-        <h2 className="text-lg font-semibold text-foreground mb-3">Дякуємо!</h2>
-        <p className="text-muted-foreground">Ваше повідомлення надіслано.</p>
+        <h2 className="text-lg font-semibold text-foreground mb-3">{t('thanks')}</h2>
+        <p className="text-muted-foreground">{t('sent')}</p>
         <div className="flex justify-end mt-4">
           <Button type="button" onClick={closeOverlay}>
-            Закрити
+            {tCommon('close')}
           </Button>
         </div>
       </div>
@@ -98,11 +102,11 @@ export default function FeedbackForm() {
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onReady={renderWidget}
       />
-      <h2 className="text-lg font-semibold text-foreground mb-3">Зворотний зв&apos;язок</h2>
+      <h2 className="text-lg font-semibold text-foreground mb-3">{t('title')}</h2>
 
       <div className="grid gap-3">
         <div className="grid gap-1.5">
-          <Label htmlFor="feedback-name">Ім&apos;я (необов&apos;язково)</Label>
+          <Label htmlFor="feedback-name">{t('name')}</Label>
           <Input
             id="feedback-name"
             value={name}
@@ -112,7 +116,7 @@ export default function FeedbackForm() {
           />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="feedback-email">Email для відповіді (необов&apos;язково)</Label>
+          <Label htmlFor="feedback-email">{t('email')}</Label>
           <Input
             id="feedback-email"
             type="email"
@@ -122,7 +126,7 @@ export default function FeedbackForm() {
           />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="feedback-message">Повідомлення</Label>
+          <Label htmlFor="feedback-message">{t('message')}</Label>
           <textarea
             id="feedback-message"
             value={message}
@@ -157,10 +161,10 @@ export default function FeedbackForm() {
       {error && <p className="text-destructive text-sm mt-2">{error}</p>}
       <div className="flex justify-end gap-2 mt-4">
         <Button type="button" variant="outline" onClick={closeOverlay}>
-          Скасувати
+          {tCommon('cancel')}
         </Button>
         <Button type="submit" disabled={isPending || !token}>
-          Надіслати
+          {tCommon('send')}
         </Button>
       </div>
     </form>

@@ -1,4 +1,5 @@
 import type { JSX, ReactNode } from 'react';
+import { useKatehoriyaName } from '@/lib/useKatehoriyaName';
 import DeleteQuoteButton from './DeleteQuoteButton';
 import QuoteCategoriesButton from './QuoteCategoriesButton';
 import CopyQuoteButton from './CopyQuoteButton';
@@ -31,6 +32,8 @@ export default function QuoteCard({
   katehoriyi,
   allKatehoriyi,
 }: QuoteCardProps): JSX.Element {
+  const katehoriyaName = useKatehoriyaName();
+
   return (
     <div className="bg-card p-4 rounded-lg shadow-md">
       <div className="flex items-start justify-between gap-3">
@@ -52,7 +55,7 @@ export default function QuoteCard({
               key={kat.id}
               className="text-xs px-2 py-1 rounded-full bg-secondary text-secondary-foreground"
             >
-              {kat.katehoriya}
+              {katehoriyaName(kat.katehoriya)}
             </span>
           ))}
         </div>

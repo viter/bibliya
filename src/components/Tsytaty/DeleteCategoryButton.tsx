@@ -1,12 +1,14 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 import { Trash2Icon } from 'lucide-react';
-import { deleteKatehoriya } from '@/app/(main)/tsytaty/actions';
+import { deleteKatehoriya } from '@/app/[locale]/(main)/tsytaty/actions';
 import { useOverlayStore } from '@/store/overlayStore';
 import { useEditModeStore } from '@/store/editModeStore';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useKatehoriyaName } from '@/lib/useKatehoriyaName';
 
 interface DeleteCategoryButtonProps {
   id: number;
@@ -15,6 +17,9 @@ interface DeleteCategoryButtonProps {
 }
 
 export default function DeleteCategoryButton({ id, name, hasQuotes }: DeleteCategoryButtonProps) {
+  const t = useTranslations('Quotes');
+  const tCommon = useTranslations('Common');
+  const katehoriyaName = useKatehoriyaName();
   const [, startTransition] = useTransition();
   const openOverlay = useOverlayStore((s) => s.openOverlay);
   const closeOverlay = useOverlayStore((s) => s.closeOverlay);
@@ -35,13 +40,13 @@ export default function DeleteCategoryButton({ id, name, hasQuotes }: DeleteCate
     if (hasQuotes) return;
     openOverlay(() => (
       <div className="p-4">
-        <p className="text-foreground mb-4">Видалити категорію «{name}»?</p>
+        <p className="text-foreground mb-4">{t('confirmDeleteCategory', { name: katehoriyaName(name) })}</p>
         <div className="flex justify-end gap-2">
           <Button type="button" variant="outline" onClick={closeOverlay}>
-            Скасувати
+            {tCommon('cancel')}
           </Button>
           <Button type="button" variant="destructive" onClick={handleDelete}>
-            Видалити
+            {tCommon('delete')}
           </Button>
         </div>
       </div>
@@ -53,7 +58,7 @@ export default function DeleteCategoryButton({ id, name, hasQuotes }: DeleteCate
       type="button"
       onClick={confirmDelete}
       disabled={hasQuotes}
-      title={hasQuotes ? 'Неможливо видалити: у категорії є цитати' : 'Видалити категорію'}
+      title={hasQuotes ? t('cannotDeleteCategory') : t('deleteCategory')}
       className={cn(
         'text-muted-foreground hover:text-destructive cursor-pointer shrink-0',
         hasQuotes && 'opacity-30 cursor-not-allowed hover:text-muted-foreground',

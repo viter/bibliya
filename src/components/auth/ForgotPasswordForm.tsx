@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { getPathname, Link } from '@/i18n/navigation';
 
 import { authClient } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
@@ -18,29 +19,34 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 
-const forgotPasswordSchema = z.object({
-  email: z.email({ message: 'Введіть коректну електронну пошту.' }),
-});
+const createForgotPasswordSchema = (t: ReturnType<typeof useTranslations<'Auth'>>) =>
+  z.object({
+    email: z.email({ message: t('invalidEmail') }),
+  });
+
+type FormValues = z.infer<ReturnType<typeof createForgotPasswordSchema>>;
 
 export function ForgotPasswordForm() {
+  const t = useTranslations('Auth');
+  const locale = useLocale();
   const [serverError, setServerError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  const form = useForm<z.infer<typeof forgotPasswordSchema>>({
-    resolver: zodResolver(forgotPasswordSchema),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(createForgotPasswordSchema(t)),
     defaultValues: { email: '' },
   });
 
-  async function onSubmit(values: z.infer<typeof forgotPasswordSchema>) {
+  async function onSubmit(values: FormValues) {
     setServerError(null);
 
     const { error } = await authClient.requestPasswordReset({
       email: values.email,
-      redirectTo: '/skynuty-parol',
+      redirectTo: getPathname({ href: '/skynuty-parol', locale }),
     });
 
     if (error) {
-      setServerError(error.message ?? 'Щось пішло не так. Спробуйте ще раз.');
+      setServerError(error.message ?? t('genericError'));
       return;
     }
 
@@ -50,16 +56,15 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className="bg-card rounded-lg shadow-md p-6 text-center">
-        <h2 className="text-xl font-semibold mb-3">Перевірте пошту</h2>
+        <h2 className="text-xl font-semibold mb-3">{t('checkEmailTitle')}</h2>
         <p className="text-muted-foreground text-sm">
-          Якщо ця електронна пошта зареєстрована, ми надіслали на неї посилання для скидання
-          пароля.
+          {t('checkEmailText')}
         </p>
         <Link
           href="/uviyty"
           className="text-foreground underline underline-offset-4 text-sm mt-6 inline-block"
         >
-          Повернутися до входу
+          {t('backToSignIn')}
         </Link>
       </div>
     );
@@ -67,9 +72,9 @@ export function ForgotPasswordForm() {
 
   return (
     <div className="bg-card rounded-lg shadow-md p-6">
-      <h2 className="text-xl font-semibold text-center mb-2">Забули пароль?</h2>
+      <h2 className="text-xl font-semibold text-center mb-2">{t('forgotPassword')}</h2>
       <p className="text-muted-foreground text-sm text-center mb-6">
-        Введіть свою електронну пошту, і ми надішлемо посилання для скидання пароля.
+        {t('forgotText')}
       </p>
 
       <Form {...form}>
@@ -79,7 +84,7 @@ export function ForgotPasswordForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Електронна пошта</FormLabel>
+                <FormLabel>{t('email')}</FormLabel>
                 <FormControl>
                   <Input type="email" autoComplete="email" {...field} />
                 </FormControl>
@@ -91,15 +96,15 @@ export function ForgotPasswordForm() {
           {serverError && <p className="text-destructive text-sm">{serverError}</p>}
 
           <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-            Надіслати посилання
+            {t('sendLink')}
           </Button>
         </form>
       </Form>
 
       <p className="text-muted-foreground text-sm text-center mt-6">
-        Згадали пароль?{' '}
+        {t('rememberedPassword')}{' '}
         <Link href="/uviyty" className="text-foreground underline underline-offset-4">
-          Увійти
+          {t('signIn')}
         </Link>
       </p>
     </div>

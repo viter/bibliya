@@ -1,15 +1,26 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/site';
+import { locales } from '@/i18n/config';
+import { languageUrls, localizedUrl } from '@/lib/alternates';
 import { knyhaSlugs } from '@/utils/knyhy';
 
+type Page = Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'> & { href: string };
+
+const pages: Page[] = [
+  { href: '/', changeFrequency: 'monthly', priority: 1 },
+  { href: '/dopomoha', changeFrequency: 'yearly', priority: 0.3 },
+  ...knyhaSlugs.map((slug): Page => ({
+    href: `/${slug}`,
+    changeFrequency: 'yearly',
+    priority: 0.8,
+  })),
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: SITE_URL, changeFrequency: 'monthly', priority: 1 },
-    { url: `${SITE_URL}/dopomoha`, changeFrequency: 'yearly', priority: 0.3 },
-    ...knyhaSlugs.map((slug) => ({
-      url: `${SITE_URL}/${slug}`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.8,
+  return pages.flatMap(({ href, ...rest }) =>
+    locales.map((locale) => ({
+      url: localizedUrl(href, locale),
+      ...rest,
+      alternates: { languages: languageUrls(href) },
     })),
-  ];
+  );
 }

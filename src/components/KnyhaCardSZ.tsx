@@ -1,39 +1,43 @@
+import { useTranslations } from 'next-intl';
 import KnyhaCard from './KnyhaCard';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { knyhySZ } from '@/utils/knyhy';
 
 export default function KnyhaCardSZ() {
+  const t = useTranslations('BookGroups');
+  const tBooks = useTranslations('Books');
+
   return (
     <KnyhaCard knyha="sz">
       <div>
-        <h3 className="text-foreground font-bold">П&apos;ятикнижжя:</h3>
+        <h3 className="text-foreground font-bold">{t('pentateuch')}</h3>
         <ul className="text-card-foreground pl-5 pb-3">
-          {Object.entries(knyhySZ[0]).map((k, i: number) => (
-            <Link key={i} href={`/${k[0]}`} scroll={false}>
+          {knyhySZ[0].map((slug) => (
+            <Link key={slug} href={`/${slug}`} scroll={false}>
               <li className="hover:bg-accent px-2 rounded-md">
-                {Array.isArray(k[1].title) ? k[1].title[0] : k[1].title}
+                {tBooks(`${slug}.title`)}
               </li>
             </Link>
           ))}
         </ul>
 
-        <h3 className="text-foreground font-bold">Книги:</h3>
+        <h3 className="text-foreground font-bold">{t('historical')}</h3>
         <ul className="text-card-foreground pl-5 pb-3">
-          {Object.entries(knyhySZ[1]).map((k, i: number) => (
-            <Link key={i} href={`/${k[0]}`} scroll={false}>
+          {knyhySZ[1].map((slug) => (
+            <Link key={slug} href={`/${slug}`} scroll={false}>
               <li className="hover:bg-accent px-2 rounded-md">
-                {Array.isArray(k[1].title) ? k[1].title[0] : k[1].title}
+                {tBooks(`${slug}.title`)}
               </li>
             </Link>
           ))}
         </ul>
 
-        <h3 className="text-foreground font-bold">Книги поетичні:</h3>
+        <h3 className="text-foreground font-bold">{t('poetic')}</h3>
         <ul className="text-card-foreground pl-5 pb-3">
-          {Object.entries(knyhySZ[2]).map((k, i: number) => (
-            <Link key={i} href={`/${k[0]}`} scroll={false}>
+          {knyhySZ[2].map((slug) => (
+            <Link key={slug} href={`/${slug}`} scroll={false}>
               <li className="hover:bg-accent px-2 rounded-md">
-                {Array.isArray(k[1].title) ? k[1].title[0] : k[1].title}
+                {tBooks(`${slug}.title`)}
               </li>
             </Link>
           ))}
@@ -41,12 +45,12 @@ export default function KnyhaCardSZ() {
       </div>
 
       <div>
-        <h3 className="text-foreground font-bold">Книги пророків:</h3>
+        <h3 className="text-foreground font-bold">{t('prophets')}</h3>
         <ul className="text-card-foreground pl-5 pb-3">
-          {Object.entries(knyhySZ[3]).map((k, i: number) => (
-            <Link key={i} href={`/${k[0]}`} scroll={false}>
+          {knyhySZ[3].map((slug) => (
+            <Link key={slug} href={`/${slug}`} scroll={false}>
               <li className="hover:bg-accent px-2 rounded-md">
-                {Array.isArray(k[1].title) ? k[1].title[0] : k[1].title}
+                {tBooks(`${slug}.title`)}
               </li>
             </Link>
           ))}

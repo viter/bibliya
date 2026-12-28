@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { decode } from 'html-entities';
 import localFont from 'next/font/local';
 import { Data } from '@/lib/types';
-import { parseVerseLine, verseAnchorId } from '@/lib/verse';
+import { keepPunctuation, parseVerseLine, verseAnchorId } from '@/lib/verse';
 import { forwardRef, TouchEventHandler } from 'react';
 import { ScrollArea } from './ui/scroll-area';
 
@@ -16,6 +16,22 @@ const arnoldFont = localFont({
   src: '../lib/fonts/Arnold_BocklinC_Initials.ttf',
   variable: '--font-arnold',
 });
+
+// Marks that open a sentence go before the decorative initial: "¿" in Spanish, "« " in French.
+function splitInitial(verse: string): { opening: string; initial: string; rest: string } {
+  const [, opening, initial, rest] = verse.match(/^((?:[¿¡]|«\s)*)(.?)(.*)$/u) ?? [
+    '',
+    '',
+    '',
+    verse,
+  ];
+  return { opening, initial, rest };
+}
+
+// The initials font has no accented Latin capitals, so those are drawn as the plain letter.
+function plainInitial(initial: string): string {
+  return /[\u00C0-\u024F]/.test(initial) ? initial.normalize('NFD')[0] : initial;
+}
 
 const Chapters = forwardRef<HTMLDivElement, ChaptersProps>(function Chapters(
   { data, onTouchStart, onTouchEnd },
@@ -34,13 +50,12 @@ const Chapters = forwardRef<HTMLDivElement, ChaptersProps>(function Chapters(
           {data.map((dataItem) => {
             const verses = decode(dataItem.text)
               .split(/\r\n|\r|\n/)
-              .map((line) => parseVerseLine(line))
+              .map((line) => parseVerseLine(keepPunctuation(line)))
               .filter((verse) => verse !== null);
 
             const [firstVerse, ...restVerses] = verses;
-            const firstVerseWords = firstVerse?.content.split(' ') ?? [];
-            const word = firstVerseWords.shift()?.split('');
-            const firstLatterInWord = word?.shift();
+            const { opening, initial, rest } = splitInitial(firstVerse?.content ?? '');
+            const drawnInitial = plainInitial(initial);
 
             return (
               <div key={`${dataItem.id}r2`}>
@@ -52,6 +67,7 @@ const Chapters = forwardRef<HTMLDivElement, ChaptersProps>(function Chapters(
                   {firstVerse && (
                     <span id={verseAnchorId(dataItem.id, firstVerse.num)}>
                       <span
+                        data-initial={drawnInitial === initial ? undefined : drawnInitial}
                         className={clsx(
                           arnoldFont.variable,
                           'font-arnold',
@@ -62,12 +78,18 @@ const Chapters = forwardRef<HTMLDivElement, ChaptersProps>(function Chapters(
                           'block',
                           'mr-2',
                           'mt-3',
+                          drawnInitial !== initial && 'before:content-[attr(data-initial)]',
                         )}
                       >
-                        {firstLatterInWord}
+                        {opening && <span className="font-serif">{opening}</span>}
+                        {drawnInitial === initial ? (
+                          initial
+                        ) : (
+                          // Keeps the accent when the text is copied or saved as a quote.
+                          <span className="text-[0px]">{initial}</span>
+                        )}
                       </span>
-                      {word?.join('')}&nbsp;
-                      {firstVerseWords.join(' ')}
+                      {rest.replace(' ', '\u00A0')}
                     </span>
                   )}
                   {restVerses.map((verse, index) => (

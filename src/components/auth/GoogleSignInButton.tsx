@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
+import { getPathname } from '@/i18n/navigation';
 import { authClient } from '@/lib/auth-client';
 
 function GoogleIcon() {
@@ -32,11 +34,16 @@ interface GoogleSignInButtonProps {
 }
 
 export function GoogleSignInButton({ callbackURL = '/' }: GoogleSignInButtonProps) {
+  const t = useTranslations('Auth');
+  const locale = useLocale();
   const [pending, setPending] = useState(false);
 
   async function handleClick() {
     setPending(true);
-    await authClient.signIn.social({ provider: 'google', callbackURL });
+    await authClient.signIn.social({
+      provider: 'google',
+      callbackURL: getPathname({ href: callbackURL, locale }),
+    });
   }
 
   return (
@@ -48,7 +55,7 @@ export function GoogleSignInButton({ callbackURL = '/' }: GoogleSignInButtonProp
       onClick={handleClick}
     >
       <GoogleIcon />
-      Продовжити з Google
+      {t('google')}
     </Button>
   );
 }

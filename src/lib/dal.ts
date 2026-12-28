@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { getLocale } from 'next-intl/server';
+import { redirect } from '@/i18n/navigation';
 import { auth } from '@/lib/auth';
 
 /**
@@ -10,7 +11,10 @@ export async function requireSession(redirectTo: string) {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
-    redirect(`/uviyty?redirectTo=${encodeURIComponent(redirectTo)}`);
+    return redirect({
+      href: { pathname: '/uviyty', query: { redirectTo } },
+      locale: await getLocale(),
+    });
   }
 
   return session;

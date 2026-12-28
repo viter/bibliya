@@ -1,12 +1,13 @@
 'use client';
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Link, useRouter } from '@/i18n/navigation';
 import { LogOutIcon, UserIcon } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { useMounted } from '@/lib/useMounted';
 
 export default function UserMenu() {
+  const t = useTranslations('Nav');
   const mounted = useMounted();
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -19,7 +20,7 @@ export default function UserMenu() {
     return (
       <Link
         href="/uviyty"
-        title="Увійти"
+        title={t('signIn')}
         className="flex w-8 h-8 bg-secondary items-center justify-center rounded-full hover:bg-accent hover:cursor-pointer"
       >
         <UserIcon className="text-foreground" />
@@ -37,7 +38,7 @@ export default function UserMenu() {
     <button
       type="button"
       onClick={handleSignOut}
-      title={`Вийти (${session.user.name})`}
+      title={t('signOut', { name: session.user.name })}
       className="flex w-8 h-8 bg-secondary items-center justify-center rounded-full hover:bg-accent hover:cursor-pointer"
     >
       <LogOutIcon className="text-foreground" />

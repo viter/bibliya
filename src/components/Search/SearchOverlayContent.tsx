@@ -1,55 +1,40 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Checkbox } from '../ui/checkbox';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
-import { knyhySZ, knyhyNZ, StringDictionary } from '@/utils/knyhy';
-import { decode } from 'html-entities';
+import { knyhySZ, knyhyNZ, type KnyhaSlug, type Zavit } from '@/utils/knyhy';
 import { useForm, UseFormReturn } from 'react-hook-form';
 import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '../ui/form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { useOverlayStore } from '@/store/overlayStore';
 import { ScrollArea } from '../ui/scroll-area';
 
-interface StringBooleanDictionary {
-  [key: string]: boolean;
-}
-
-const booksCheckboxes: StringBooleanDictionary = {};
-
-knyhySZ.forEach((item) => {
-  Object.entries(item).forEach((knyha) => {
-    booksCheckboxes[knyha[0]] = false;
+const createFormSchema = (t: ReturnType<typeof useTranslations<'Search'>>) =>
+  z.object({
+    search: z
+      .string()
+      .min(1, { message: t('required') })
+      .min(3, { message: t('tooShort') })
+      .max(200, { message: t('tooLong') }),
+    zavit: z.array(z.string()).optional(),
+    knyha: z.array(z.string()).optional(),
   });
-});
-knyhyNZ.forEach((item) => {
-  Object.entries(item).forEach((knyha) => {
-    booksCheckboxes[knyha[0]] = false;
-  });
-});
 
-const formSchema = z.object({
-  search: z
-    .string()
-    .min(1, { message: 'Потрібно ввести пошукову фразу.' })
-    .min(3, {
-      message: 'Пошукова фраза має містити принаймні 3 символи.',
-    })
-    .max(200, { message: 'Пошукова фраза надто довга.' }),
-  zavit: z.array(z.string()).optional(),
-  knyha: z.array(z.string()).optional(),
-});
+type SearchValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 export default function SearchOverlayContent() {
+  const t = useTranslations('Search');
   const router = useRouter();
 
   const closeOverlay = useOverlayStore((s) => s.closeOverlay);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<SearchValues>({
+    resolver: zodResolver(createFormSchema(t)),
     defaultValues: {
       search: '',
       zavit: [],
@@ -57,7 +42,7 @@ export default function SearchOverlayContent() {
     },
   });
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
+  function onSubmit(data: SearchValues) {
     const searchParams = new URLSearchParams();
     searchParams.append('q', data.search);
     if (data.zavit?.length) {
@@ -97,7 +82,7 @@ export default function SearchOverlayContent() {
               );
             }}
           />
-          <Button type="submit">Шукати</Button>
+          <Button type="submit">{t('submit')}</Button>
         </div>
 
         {form.formState.errors.search && (
@@ -128,11 +113,13 @@ export default function SearchOverlayContent() {
 }
 
 interface ZavitChckBoxProps {
-  zavit: string;
-  form: UseFormReturn<z.infer<typeof formSchema>>;
+  zavit: Zavit;
+  form: UseFormReturn<SearchValues>;
 }
 
 function ZavitChckBox({ zavit, form }: ZavitChckBoxProps) {
+  const t = useTranslations('Testaments');
+
   return (
     <FormField
       control={form.control}
@@ -151,7 +138,7 @@ function ZavitChckBox({ zavit, form }: ZavitChckBoxProps) {
               />
             </FormControl>
             <FormLabel className="text-foreground text-xs md:text-base font-normal">
-              {zavit === 'sz' ? 'Старий Завіт' : 'Новий Завіт'}
+              {t(zavit)}
             </FormLabel>
           </FormItem>
         );
@@ -161,43 +148,41 @@ function ZavitChckBox({ zavit, form }: ZavitChckBoxProps) {
 }
 
 interface KnyhyChckBoxesProps {
-  knyhy: StringDictionary[];
-  form: UseFormReturn<z.infer<typeof formSchema>>;
+  knyhy: readonly (readonly KnyhaSlug[])[];
+  form: UseFormReturn<SearchValues>;
 }
 
 function KnyhyChckBoxes({ knyhy, form }: KnyhyChckBoxesProps) {
+  const t = useTranslations('Books');
+
   return (
     <>
       {knyhy.map((item) => {
-        return Object.entries(item).map((knyha) => {
+        return item.map((slug) => {
           return (
             <FormField
-              key={knyha[0]}
+              key={slug}
               control={form.control}
               name="knyha"
               render={({ field }) => (
-                <FormItem key={knyha[0]} className="flex items-center">
+                <FormItem key={slug} className="flex items-center">
                   <FormControl>
                     <Checkbox
                       onCheckedChange={(checked) => {
                         if (checked) form.setValue('zavit', []);
                         return checked
-                          ? field.onChange([...(field.value as string[]), knyha[0]])
-                          : field.onChange(field.value?.filter((value) => value !== knyha[0]));
+                          ? field.onChange([...(field.value as string[]), slug])
+                          : field.onChange(field.value?.filter((value) => value !== slug));
                       }}
                       className="mr-2 bg-background border border-muted-foreground/70"
-                      checked={field.value?.includes(knyha[0])}
+                      checked={field.value?.includes(slug)}
                     />
                   </FormControl>
                   <FormLabel
                     className="text-foreground text-xs md:text-base font-normal"
-                    title={
-                      Array.isArray(knyha[1].title)
-                        ? decode(knyha[1].title[1])
-                        : decode(knyha[1].title)
-                    }
+                    title={t(`${slug}.full`)}
                   >
-                    {knyha[1].short}
+                    {t(`${slug}.short`)}
                   </FormLabel>
                 </FormItem>
               )}

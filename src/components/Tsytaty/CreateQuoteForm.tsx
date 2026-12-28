@@ -1,11 +1,12 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import { PlusIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useOverlayStore } from '@/store/overlayStore';
-import { createTsytata, createKatehoriya } from '@/app/(main)/tsytaty/actions';
+import { createTsytata, createKatehoriya } from '@/app/[locale]/(main)/tsytaty/actions';
 import { BEZ_KATEHORIYI } from '@/lib/constants';
 import CategoryCheckboxList from './CategoryCheckboxList';
 
@@ -20,6 +21,9 @@ interface CreateQuoteFormProps {
 }
 
 export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteFormProps) {
+  const t = useTranslations('Quotes');
+  const tCommon = useTranslations('Common');
+  const locale = useLocale();
   const [value, setValue] = useState(text);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -38,13 +42,13 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
     startAddCategoryTransition(async () => {
       const result = await createKatehoriya(newCategoryName);
       if (result.error || !result.katehoriya) {
-        setCategoryError(result.error ?? 'Не вдалося створити категорію.');
+        setCategoryError(t(`errors.${result.error ?? 'createCategoryFailed'}`));
         return;
       }
 
       const created = result.katehoriya;
       setKatehoriyi((prev) =>
-        [...prev, created].sort((a, b) => a.katehoriya.localeCompare(b.katehoriya, 'uk')),
+        [...prev, created].sort((a, b) => a.katehoriya.localeCompare(b.katehoriya, locale)),
       );
       setSelected((prev) => [...prev.filter((id) => id !== bezId), created.id]);
       setNewCategoryName('');
@@ -57,7 +61,7 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
     startTransition(async () => {
       const result = await createTsytata(value, selected);
       if (result.error) {
-        setError(result.error);
+        setError(t(`errors.${result.error}`));
         return;
       }
       closeOverlay();
@@ -66,7 +70,7 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
 
   return (
     <div className="p-4">
-      <h2 className="text-lg font-semibold text-foreground mb-3">Нова цитата</h2>
+      <h2 className="text-lg font-semibold text-foreground mb-3">{t('newQuote')}</h2>
       <textarea
         value={value}
         onChange={(e) => {
@@ -91,7 +95,7 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
               className="bg-background"
             />
             <Button type="button" size="sm" onClick={handleAddCategory} disabled={isAddingCategory}>
-              Зберегти
+              {tCommon('save')}
             </Button>
             <Button
               type="button"
@@ -103,7 +107,7 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
                 setCategoryError(null);
               }}
             >
-              Скасувати
+              {tCommon('cancel')}
             </Button>
           </div>
         ) : (
@@ -113,7 +117,7 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
             className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground cursor-pointer mb-3"
           >
             <PlusIcon className="size-4" />
-            Додати категорію
+            {t('addCategory')}
           </button>
         )}
         {categoryError && <p className="text-destructive text-sm mb-3">{categoryError}</p>}
@@ -127,10 +131,10 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
 
       <div className="flex justify-end gap-2 mt-4">
         <Button type="button" variant="outline" onClick={closeOverlay}>
-          Скасувати
+          {tCommon('cancel')}
         </Button>
         <Button type="button" onClick={handleSave} disabled={isPending}>
-          Зберегти
+          {tCommon('save')}
         </Button>
       </div>
     </div>

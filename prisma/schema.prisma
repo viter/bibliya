@@ -19,6 +19,7 @@ model bibliya {
   rozdil String @db.MediumText
   text   String @db.MediumText
   zavit  String @default("sz") @db.VarChar(255)
+  lang   String @default("uk") @db.VarChar(5)
 
   @@fulltext([text])
 }

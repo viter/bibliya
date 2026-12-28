@@ -1,9 +1,11 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { BEZ_KATEHORIYI } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import { useKatehoriyaName } from '@/lib/useKatehoriyaName';
 
 interface CategoryCheckboxListProps {
   allKatehoriyi: { id: number; katehoriya: string }[];
@@ -16,6 +18,8 @@ export default function CategoryCheckboxList({
   selected,
   onChange,
 }: CategoryCheckboxListProps) {
+  const t = useTranslations('Quotes');
+  const katehoriyaName = useKatehoriyaName();
   const bezId = allKatehoriyi.find((k) => k.katehoriya === BEZ_KATEHORIYI)?.id;
   const hasOtherSelected = selected.some((id) => id !== bezId);
 
@@ -33,7 +37,7 @@ export default function CategoryCheckboxList({
   }
 
   if (allKatehoriyi.length === 0) {
-    return <p className="text-muted-foreground text-sm">Немає категорій</p>;
+    return <p className="text-muted-foreground text-sm">{t('noCategories')}</p>;
   }
 
   return (
@@ -56,7 +60,7 @@ export default function CategoryCheckboxList({
                 disabled={isDisabled}
                 className="bg-background border border-muted-foreground/70"
               />
-              {kat.katehoriya}
+              {katehoriyaName(kat.katehoriya)}
             </label>
           );
         })}

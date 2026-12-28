@@ -3,6 +3,7 @@ import { nextCookies } from 'better-auth/next-js';
 import { prismaAdapter } from '@better-auth/prisma-adapter';
 import { prisma } from './prisma';
 import { resend } from './mailer';
+import { renderAuthEmail } from './auth-emails';
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -18,34 +19,22 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
-    sendResetPassword: async ({ user, url }) => {
+    sendResetPassword: async ({ user, url }, request) => {
       await resend.emails.send({
         from: process.env.EMAIL_FROM as string,
         replyTo: process.env.EMAIL_REPLY_TO,
         to: user.email,
-        subject: 'Відновлення пароля — Святе Письмо',
-        html: `
-          <p>Привіт, ${user.name}!</p>
-          <p>Ми отримали запит на скидання пароля для вашого акаунту. Перейдіть за посиланням нижче, щоб встановити новий пароль:</p>
-          <p><a href="${url}">${url}</a></p>
-          <p>Посилання дійсне протягом 1 години. Якщо ви не робили цей запит, просто проігноруйте цей лист.</p>
-        `,
+        ...renderAuthEmail('resetPassword', { name: user.name, url, request }),
       });
     },
   },
   emailVerification: {
-    sendVerificationEmail: async ({ user, url }) => {
+    sendVerificationEmail: async ({ user, url }, request) => {
       await resend.emails.send({
         from: process.env.EMAIL_FROM as string,
         replyTo: process.env.EMAIL_REPLY_TO,
         to: user.email,
-        subject: 'Підтвердіть електронну пошту — Святе Письмо',
-        html: `
-          <p>Привіт, ${user.name}!</p>
-          <p>Дякуємо за реєстрацію. Підтвердіть свою електронну пошту, перейшовши за посиланням нижче:</p>
-          <p><a href="${url}">${url}</a></p>
-          <p>Посилання дійсне протягом 1 години. Якщо ви не реєструвалися на цьому сайті, просто проігноруйте цей лист.</p>
-        `,
+        ...renderAuthEmail('verifyEmail', { name: user.name, url, request }),
       });
     },
     sendOnSignUp: true,
