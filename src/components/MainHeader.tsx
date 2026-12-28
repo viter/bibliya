@@ -1,16 +1,17 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import localFont from 'next/font/local';
 import SearchBtn from './Search/SearchBtn';
 import QuotesBtn from './QuotesBtn';
 import PaletteSwitch from './PaletteSwitch';
 import ThemeSwitch from './ThemeSwitch';
+import LanguageSwitch from './LanguageSwitch';
 import UserMenu from './auth/UserMenu';
 import HelpBtn from './HelpBtn';
 import FeedbackBtn from './FeedbackBtn';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 
 const evangelieFont = localFont({
   src: '../lib/fonts/Evangelie.ttf',
@@ -19,6 +20,8 @@ const evangelieFont = localFont({
 });
 
 export default function MainHeader() {
+  const t = useTranslations('Site');
+  const locale = useLocale();
   // Only the home page has the site name as its main heading; elsewhere the page's own <h1> wins.
   const Title = usePathname() === '/' ? 'h1' : 'p';
 
@@ -28,13 +31,15 @@ export default function MainHeader() {
         <Title
           className={cn(
             evangelieFont.variable,
-            'font-evangelie text-foreground text-4xl md:text-6xl',
+            // The Evangelie font lacks most Latin letters.
+            locale === 'uk' ? 'font-evangelie' : 'font-serif',
+            'text-foreground text-4xl md:text-6xl',
           )}
         >
-          Святе Письмо
+          {t('name')}
         </Title>
         <p className="text-muted-foreground pl-1 mt-1 text-sm lg:text-base mb-2 md:mb-5">
-          в перекладі о.Івана Хоменка
+          {t('translation')}
         </p>
       </Link>
 
@@ -44,6 +49,7 @@ export default function MainHeader() {
         <QuotesBtn />
         <PaletteSwitch />
         <ThemeSwitch />
+        <LanguageSwitch />
         <HelpBtn />
         <FeedbackBtn />
         <UserMenu />

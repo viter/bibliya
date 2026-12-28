@@ -1,6 +1,7 @@
 'use client';
 
 import { Data } from '@/lib/types';
+import type { KnyhaSlug } from '@/utils/knyhy';
 import { MOBILE_WINDOW_WIDTH } from '@/lib/constants';
 import Chapters from '@/components/Chapters';
 import Contents from '@/components/Contents';
@@ -13,7 +14,7 @@ import { useWindowSize } from '@raddix/use-window-size';
 import clsx from 'clsx';
 
 type KnyhaParams = {
-  knyha: string;
+  knyha: KnyhaSlug;
   data: Data[];
 };
 

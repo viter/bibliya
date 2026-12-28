@@ -1,14 +1,17 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckIcon, CopyIcon, QuoteIcon } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { useOverlayStore } from '@/store/overlayStore';
 import { buildQuoteFromRange, type SelectedQuote } from '@/lib/quoteFromSelection';
-import { getUserKatehoriyi } from '@/app/(main)/tsytaty/actions';
+import { getUserKatehoriyi } from '@/app/[locale]/(main)/tsytaty/actions';
 import CreateQuoteForm from '@/components/Tsytaty/CreateQuoteForm';
+import { verseSeparators } from '@/i18n/config';
 import type { Data } from '@/lib/types';
+import type { KnyhaSlug } from '@/utils/knyhy';
 
 interface ToolbarState extends SelectedQuote {
   top: number;
@@ -99,10 +102,13 @@ function placeToolbar(rect: DOMRect, bounds: DOMRect, touch: boolean) {
 interface SelectionToolbarProps {
   containerRef: RefObject<HTMLDivElement | null>;
   data: Data[];
-  knyha: string;
+  knyha: KnyhaSlug;
 }
 
 export default function SelectionToolbar({ containerRef, data, knyha }: SelectionToolbarProps) {
+  const t = useTranslations('Quotes');
+  const short = useTranslations('Books')(`${knyha}.short`);
+  const separator = verseSeparators[useLocale()];
   const { data: session } = authClient.useSession();
   const openOverlay = useOverlayStore((s) => s.openOverlay);
 
@@ -133,7 +139,7 @@ export default function SelectionToolbar({ containerRef, data, knyha }: Selectio
         return;
       }
 
-      const built = buildQuoteFromRange(range, data, knyha);
+      const built = buildQuoteFromRange(range, data, short, separator);
       if (!built) {
         setToolbar(null);
         return;
@@ -195,7 +201,7 @@ export default function SelectionToolbar({ containerRef, data, knyha }: Selectio
       document.removeEventListener('pointerdown', handleOutsidePointerDown);
       scrollViewport?.removeEventListener('scroll', hideToolbar);
     };
-  }, [session, containerRef, data, knyha]);
+  }, [session, containerRef, data, short, separator]);
 
   if (!toolbar) return null;
 
@@ -226,7 +232,7 @@ export default function SelectionToolbar({ containerRef, data, knyha }: Selectio
       <button
         type="button"
         onClick={handleCopy}
-        title="Копіювати"
+        title={t('copy')}
         className="flex w-8 h-8 items-center justify-center rounded-full text-primary-foreground hover:bg-primary-foreground/20 cursor-pointer"
       >
         {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
@@ -234,7 +240,7 @@ export default function SelectionToolbar({ containerRef, data, knyha }: Selectio
       <button
         type="button"
         onClick={handleMakeQuote}
-        title="Створити цитату"
+        title={t('create')}
         className="flex w-8 h-8 items-center justify-center rounded-full text-primary-foreground hover:bg-primary-foreground/20 cursor-pointer"
       >
         <QuoteIcon className="size-4" />

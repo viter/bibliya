@@ -1,5 +1,4 @@
 import { Data } from '@/lib/types';
-import { knyhy } from '@/utils/knyhy';
 
 export interface SelectedQuote {
   text: string;
@@ -29,7 +28,10 @@ function chapterNumber(rozdil: string): string {
 export function buildQuoteFromRange(
   range: Range,
   data: Data[],
-  knyhaSlug: string,
+  /** Abbreviated book name, e.g. "Йо." */
+  short: string,
+  /** Between chapter and verse: "3,16" in Ukrainian, "3:16" in English. */
+  separator: string,
 ): SelectedQuote | null {
   const startEl = closestVerseElement(range.startContainer);
   const endEl = closestVerseElement(range.endContainer);
@@ -42,7 +44,6 @@ export function buildQuoteFromRange(
   const startChapter = data.find((d) => d.id === startInfo.rozdilId);
   if (!startChapter) return null;
 
-  const short = (knyhy[knyhaSlug]?.short as string) ?? '';
   const startChapterNum = chapterNumber(startChapter.rozdil);
 
   let signature: string;
@@ -51,11 +52,11 @@ export function buildQuoteFromRange(
       startInfo.verseNum === endInfo.verseNum
         ? startInfo.verseNum
         : `${startInfo.verseNum}-${endInfo.verseNum}`;
-    signature = `(${short} ${startChapterNum},${verseRange})`;
+    signature = `(${short} ${startChapterNum}${separator}${verseRange})`;
   } else {
     const endChapter = data.find((d) => d.id === endInfo.rozdilId);
     const endChapterNum = endChapter ? chapterNumber(endChapter.rozdil) : '';
-    signature = `(${short} ${startChapterNum},${startInfo.verseNum}-${endChapterNum},${endInfo.verseNum})`;
+    signature = `(${short} ${startChapterNum}${separator}${startInfo.verseNum}-${endChapterNum}${separator}${endInfo.verseNum})`;
   }
 
   const fragment = range.cloneContents();

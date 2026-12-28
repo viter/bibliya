@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { TagIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -21,6 +22,7 @@ export default function CategoriesFilterButton({
   katehoriyi,
   selected,
 }: CategoriesFilterButtonProps) {
+  const t = useTranslations('Quotes');
   const isMobile = useIsMobile();
   const openOverlay = useOverlayStore((s) => s.openOverlay);
 
@@ -34,14 +36,14 @@ export default function CategoriesFilterButton({
       onClick={() =>
         openOverlay(() => (
           <div className="p-4">
-            <h2 className="text-lg font-semibold text-foreground mb-3">Категорії</h2>
+            <h2 className="text-lg font-semibold text-foreground mb-3">{t('categories')}</h2>
             <CategoryTagsList katehoriyi={katehoriyi} selected={selected} />
           </div>
         ))
       }
     >
       <TagIcon />
-      Категорії
+      {t('categories')}
       {selected.length > 0 && (
         <span className="ml-1 text-xs rounded-full bg-primary text-primary-foreground px-1.5">
           {selected.length}

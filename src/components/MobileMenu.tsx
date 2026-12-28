@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import { forwardRef } from 'react';
 import HomeButton from '@/components/HomeButton';
 import ThemeSwitch from './ThemeSwitch';
+import LanguageSwitch from './LanguageSwitch';
 import PaletteSwitch from './PaletteSwitch';
 import UserMenu from './auth/UserMenu';
 
@@ -46,6 +47,7 @@ const MobileMenu = forwardRef<HTMLDivElement, MobileMenuProps>(function MobileMe
             <PaletteSwitch />
 
             <ThemeSwitch />
+            <LanguageSwitch />
             <UserMenu />
           </div>
         </div>

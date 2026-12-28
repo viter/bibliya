@@ -1,8 +1,9 @@
+import { useTranslations } from 'next-intl';
 import ContentsButton from '@/components/ContentsButton';
 import HomeButton from '@/components/HomeButton';
-import { knyhy } from '@/utils/knyhy';
-import { decode } from 'html-entities';
+import type { KnyhaSlug } from '@/utils/knyhy';
 import ThemeSwitch from './ThemeSwitch';
+import LanguageSwitch from './LanguageSwitch';
 import PaletteSwitch from './PaletteSwitch';
 import SearchBtn from './Search/SearchBtn';
 import QuotesBtn from './QuotesBtn';
@@ -10,7 +11,9 @@ import UserMenu from './auth/UserMenu';
 import HelpBtn from './HelpBtn';
 import FeedbackBtn from './FeedbackBtn';
 
-export default function KnyhaHeader({ knyha, onClick }: { knyha: string; onClick: () => void }) {
+export default function KnyhaHeader({ knyha, onClick }: { knyha: KnyhaSlug; onClick: () => void }) {
+  const t = useTranslations('Books');
+
   return (
     <>
       <div className="z-10 w-full shrink-0 bg-transparent py-2 lg:py-4 px-5 mb-5">
@@ -18,9 +21,7 @@ export default function KnyhaHeader({ knyha, onClick }: { knyha: string; onClick
           <ContentsButton handleClick={onClick} />
           <HomeButton />
           <h1 className="w-full text-center font-bold text-foreground text-2xl lg:text-3xl">
-            {Array.isArray(knyhy[knyha].title)
-              ? decode(knyhy[knyha].title[1])
-              : decode(knyhy[knyha].title)}
+            {t(`${knyha}.full`)}
           </h1>
           <div className="flex items-center gap-1">
             <SearchBtn />
@@ -28,6 +29,7 @@ export default function KnyhaHeader({ knyha, onClick }: { knyha: string; onClick
             <div className="hidden md:flex items-center gap-1">
               <PaletteSwitch />
               <ThemeSwitch />
+              <LanguageSwitch />
               <HelpBtn />
               <FeedbackBtn />
               <UserMenu />

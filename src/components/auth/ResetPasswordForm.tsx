@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Link, useRouter } from '@/i18n/navigation';
 
 import { authClient } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
@@ -19,31 +19,35 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 
-const resetPasswordSchema = z
-  .object({
-    password: z.string().min(8, { message: 'Пароль має містити принаймні 8 символів.' }),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Паролі не співпадають.',
-    path: ['confirmPassword'],
-  });
+const createResetPasswordSchema = (t: ReturnType<typeof useTranslations<'Auth'>>) =>
+  z
+    .object({
+      password: z.string().min(8, { message: t('passwordTooShort') }),
+      confirmPassword: z.string(),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('passwordMismatch'),
+      path: ['confirmPassword'],
+    });
+
+type FormValues = z.infer<ReturnType<typeof createResetPasswordSchema>>;
 
 interface ResetPasswordFormProps {
   token?: string;
 }
 
 export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
+  const t = useTranslations('Auth');
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
-  const form = useForm<z.infer<typeof resetPasswordSchema>>({
-    resolver: zodResolver(resetPasswordSchema),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(createResetPasswordSchema(t)),
     defaultValues: { password: '', confirmPassword: '' },
   });
 
-  async function onSubmit(values: z.infer<typeof resetPasswordSchema>) {
+  async function onSubmit(values: FormValues) {
     if (!token) return;
     setServerError(null);
 
@@ -53,7 +57,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     });
 
     if (error) {
-      setServerError(error.message ?? 'Не вдалося скинути пароль. Спробуйте ще раз.');
+      setServerError(error.message ?? t('resetFailed'));
       return;
     }
 
@@ -64,15 +68,15 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   if (!token) {
     return (
       <div className="bg-card rounded-lg shadow-md p-6 text-center">
-        <h2 className="text-xl font-semibold mb-3">Посилання недійсне</h2>
+        <h2 className="text-xl font-semibold mb-3">{t('linkInvalidTitle')}</h2>
         <p className="text-muted-foreground text-sm">
-          Це посилання для скидання пароля недійсне або застаріло.
+          {t('linkInvalidText')}
         </p>
         <Link
           href="/zabuly-parol"
           className="text-foreground underline underline-offset-4 text-sm mt-6 inline-block"
         >
-          Запросити нове посилання
+          {t('requestNewLink')}
         </Link>
       </div>
     );
@@ -81,15 +85,15 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   if (done) {
     return (
       <div className="bg-card rounded-lg shadow-md p-6 text-center">
-        <h2 className="text-xl font-semibold mb-3">Пароль змінено</h2>
-        <p className="text-muted-foreground text-sm">Перенаправляємо вас на сторінку входу...</p>
+        <h2 className="text-xl font-semibold mb-3">{t('passwordChangedTitle')}</h2>
+        <p className="text-muted-foreground text-sm">{t('passwordChangedText')}</p>
       </div>
     );
   }
 
   return (
     <div className="bg-card rounded-lg shadow-md p-6">
-      <h2 className="text-xl font-semibold text-center mb-6">Новий пароль</h2>
+      <h2 className="text-xl font-semibold text-center mb-6">{t('newPassword')}</h2>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -98,7 +102,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Новий пароль</FormLabel>
+                <FormLabel>{t('newPassword')}</FormLabel>
                 <FormControl>
                   <Input type="password" autoComplete="new-password" {...field} />
                 </FormControl>
@@ -112,7 +116,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
             name="confirmPassword"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Підтвердіть пароль</FormLabel>
+                <FormLabel>{t('confirmPassword')}</FormLabel>
                 <FormControl>
                   <Input type="password" autoComplete="new-password" {...field} />
                 </FormControl>
@@ -124,7 +128,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           {serverError && <p className="text-destructive text-sm">{serverError}</p>}
 
           <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-            Зберегти новий пароль
+            {t('saveNewPassword')}
           </Button>
         </form>
       </Form>

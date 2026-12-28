@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Link, useRouter } from '@/i18n/navigation';
 
 import { authClient } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
@@ -20,25 +20,29 @@ import {
 } from '@/components/ui/form';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 
-const loginSchema = z.object({
-  email: z.email({ message: 'Введіть коректну електронну пошту.' }),
-  password: z.string().min(1, { message: 'Введіть пароль.' }),
-});
+const createLoginSchema = (t: ReturnType<typeof useTranslations<'Auth'>>) =>
+  z.object({
+    email: z.email({ message: t('invalidEmail') }),
+    password: z.string().min(1, { message: t('passwordRequired') }),
+  });
+
+type FormValues = z.infer<ReturnType<typeof createLoginSchema>>;
 
 interface LoginFormProps {
   redirectTo?: string;
 }
 
 export function LoginForm({ redirectTo = '/' }: LoginFormProps) {
+  const t = useTranslations('Auth');
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const form = useForm<z.infer<typeof loginSchema>>({
-    resolver: zodResolver(loginSchema),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(createLoginSchema(t)),
     defaultValues: { email: '', password: '' },
   });
 
-  async function onSubmit(values: z.infer<typeof loginSchema>) {
+  async function onSubmit(values: FormValues) {
     setServerError(null);
 
     const { error } = await authClient.signIn.email({
@@ -49,11 +53,11 @@ export function LoginForm({ redirectTo = '/' }: LoginFormProps) {
     if (error) {
       if (error.code === 'EMAIL_NOT_VERIFIED') {
         setServerError(
-          'Ваша електронна пошта ще не підтверджена. Ми надіслали новий лист із посиланням для підтвердження.',
+          t('emailNotVerified'),
         );
         return;
       }
-      setServerError(error.message ?? 'Не вдалося увійти. Перевірте дані та спробуйте ще раз.');
+      setServerError(error.message ?? t('signInFailed'));
       return;
     }
 
@@ -63,13 +67,13 @@ export function LoginForm({ redirectTo = '/' }: LoginFormProps) {
 
   return (
     <div className="bg-card rounded-lg shadow-md p-6">
-      <h2 className="text-xl font-semibold text-center mb-6">Вхід</h2>
+      <h2 className="text-xl font-semibold text-center mb-6">{t('signInTitle')}</h2>
 
       <GoogleSignInButton callbackURL={redirectTo} />
 
       <div className="flex items-center gap-3 my-6">
         <div className="h-px flex-1 bg-border" />
-        <span className="text-muted-foreground text-xs">або</span>
+        <span className="text-muted-foreground text-xs">{t('or')}</span>
         <div className="h-px flex-1 bg-border" />
       </div>
 
@@ -80,7 +84,7 @@ export function LoginForm({ redirectTo = '/' }: LoginFormProps) {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Електронна пошта</FormLabel>
+                <FormLabel>{t('email')}</FormLabel>
                 <FormControl>
                   <Input type="email" autoComplete="email" {...field} />
                 </FormControl>
@@ -95,12 +99,12 @@ export function LoginForm({ redirectTo = '/' }: LoginFormProps) {
             render={({ field }) => (
               <FormItem>
                 <div className="flex items-center justify-between">
-                  <FormLabel>Пароль</FormLabel>
+                  <FormLabel>{t('password')}</FormLabel>
                   <Link
                     href="/zabuly-parol"
                     className="text-muted-foreground text-xs underline underline-offset-4"
                   >
-                    Забули пароль?
+                    {t('forgotPassword')}
                   </Link>
                 </div>
                 <FormControl>
@@ -114,15 +118,15 @@ export function LoginForm({ redirectTo = '/' }: LoginFormProps) {
           {serverError && <p className="text-destructive text-sm">{serverError}</p>}
 
           <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-            Увійти
+            {t('signIn')}
           </Button>
         </form>
       </Form>
 
       <p className="text-muted-foreground text-sm text-center mt-6">
-        Немає акаунту?{' '}
+        {t('noAccount')}{' '}
         <Link href="/reyestratsiya" className="text-foreground underline underline-offset-4">
-          Зареєструватися
+          {t('signUp')}
         </Link>
       </p>
     </div>

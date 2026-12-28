@@ -1,0 +1,546 @@
+{
+  "Site": {
+    "name": "Sagrada Biblia",
+    "description": "La Sagrada Biblia en la traducción de Félix Torres Amat",
+    "translation": "Traducción de Félix Torres Amat"
+  },
+  "Common": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "close": "Cerrar",
+    "send": "Enviar"
+  },
+  "Nav": {
+    "search": "Buscar",
+    "quotes": "Citas",
+    "myQuotes": "Mis citas",
+    "home": "Volver a la página de inicio",
+    "palette": "Esquema de colores",
+    "theme": "Tema",
+    "language": "Idioma",
+    "help": "Ayuda",
+    "feedback": "Comentarios",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión ({name})"
+  },
+  "Palettes": {
+    "parchment": "Pergamino cálido",
+    "slate": "Pizarra",
+    "forest": "Pergamino del bosque",
+    "verdigris": "Cardenillo",
+    "midnight": "Pluma de medianoche",
+    "byzantine": "Bizancio",
+    "indigo": "Índigo vespertino",
+    "rose": "Manuscrito rosa",
+    "ink": "Tinta y papel",
+    "olive": "Scriptorium oliva"
+  },
+  "Testaments": {
+    "sz": "Antiguo Testamento",
+    "nz": "Nuevo Testamento"
+  },
+  "BookGroups": {
+    "pentateuch": "Pentateuco:",
+    "historical": "Libros históricos:",
+    "poetic": "Libros poéticos:",
+    "prophets": "Profetas:",
+    "gospels": "Evangelios:",
+    "letters": "Cartas:",
+    "paul": "San Pablo:",
+    "peter": "San Pedro:",
+    "john": "San Juan:"
+  },
+  "BookPage": {
+    "description": "{title} — {testament}. Lea en línea la traducción de Félix Torres Amat."
+  },
+  "Search": {
+    "title": "Buscar",
+    "submit": "Buscar",
+    "required": "Escriba la palabra o frase que desea buscar.",
+    "tooShort": "La búsqueda debe tener al menos 3 caracteres.",
+    "tooLong": "La búsqueda es demasiado larga.",
+    "results": "Resultados de la búsqueda",
+    "noResults": "No se ha encontrado nada para «{query}». Revise la ortografía o pruebe con otras palabras o con una búsqueda más amplia.",
+    "pages": "Páginas de resultados",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "page": "Página {page}"
+  },
+  "Quotes": {
+    "title": "Mis citas",
+    "emptyFiltered": "No hay citas en las categorías seleccionadas.",
+    "empty": "Todavía no tiene citas.",
+    "copy": "Copiar",
+    "create": "Crear una cita",
+    "newQuote": "Nueva cita",
+    "copyQuote": "Copiar cita",
+    "deleteQuote": "Eliminar cita",
+    "confirmDeleteQuote": "¿Eliminar esta cita?",
+    "categories": "Categorías",
+    "quoteCategories": "Categorías de la cita",
+    "noCategories": "No hay categorías",
+    "uncategorized": "Sin categoría",
+    "addCategory": "Añadir categoría",
+    "newCategory": "Nueva categoría",
+    "editCategory": "Editar categoría",
+    "editCategories": "Editar categorías",
+    "finishEditing": "Terminar la edición",
+    "deleteCategory": "Eliminar categoría",
+    "confirmDeleteCategory": "¿Eliminar la categoría «{name}»?",
+    "cannotDeleteCategory": "No se puede eliminar: esta categoría contiene citas",
+    "errors": {
+      "createCategoryFailed": "No se ha podido crear la categoría.",
+      "categoryNameRequired": "Escriba el nombre de la categoría.",
+      "duplicateCategory": "Ya existe una categoría con ese nombre.",
+      "quoteTextRequired": "Escriba el texto de la cita.",
+      "quoteNotFound": "No se ha encontrado la cita.",
+      "categoryNotEmpty": "No se puede eliminar una categoría que contiene citas."
+    }
+  },
+  "Auth": {
+    "signInTitle": "Iniciar sesión",
+    "signUpTitle": "Crear una cuenta",
+    "resetTitle": "Restablecer la contraseña",
+    "forgotTitle": "Contraseña olvidada",
+    "or": "o",
+    "google": "Continuar con Google",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "forgotPassword": "¿Ha olvidado su contraseña?",
+    "signIn": "Iniciar sesión",
+    "signUp": "Crear cuenta",
+    "noAccount": "¿No tiene una cuenta?",
+    "haveAccount": "¿Ya tiene una cuenta?",
+    "rememberedPassword": "¿Ha recordado su contraseña?",
+    "backToSignIn": "Volver a iniciar sesión",
+    "nameTooShort": "El nombre debe tener al menos 2 caracteres.",
+    "nameTooLong": "El nombre es demasiado largo.",
+    "invalidEmail": "Escriba una dirección de correo electrónico válida.",
+    "passwordRequired": "Escriba su contraseña.",
+    "passwordTooShort": "La contraseña debe tener al menos 8 caracteres.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "emailNotVerified": "Todavía no ha confirmado su correo electrónico. Le hemos enviado un nuevo enlace de confirmación.",
+    "signInFailed": "No se ha podido iniciar sesión. Revise sus datos e inténtelo de nuevo.",
+    "signUpFailed": "No se ha podido crear la cuenta. Inténtelo de nuevo.",
+    "genericError": "Algo ha salido mal. Inténtelo de nuevo.",
+    "resetFailed": "No se ha podido restablecer la contraseña. Inténtelo de nuevo.",
+    "confirmEmailTitle": "Confirme su correo electrónico",
+    "confirmEmailText": "Le hemos enviado un enlace de confirmación por correo electrónico. Ábralo para terminar de crear su cuenta.",
+    "checkEmailTitle": "Revise su correo electrónico",
+    "checkEmailText": "Si esta dirección está registrada, le hemos enviado un enlace para restablecer la contraseña.",
+    "forgotText": "Escriba su correo electrónico y le enviaremos un enlace para restablecer la contraseña.",
+    "sendLink": "Enviar enlace",
+    "linkInvalidTitle": "Enlace no válido",
+    "linkInvalidText": "Este enlace para restablecer la contraseña no es válido o ha caducado.",
+    "requestNewLink": "Solicitar un nuevo enlace",
+    "passwordChangedTitle": "Contraseña cambiada",
+    "passwordChangedText": "Redirigiendo a la página de inicio de sesión...",
+    "saveNewPassword": "Guardar la nueva contraseña"
+  },
+  "Feedback": {
+    "title": "Comentarios",
+    "name": "Nombre (opcional)",
+    "email": "Correo electrónico para responderle (opcional)",
+    "message": "Mensaje",
+    "thanks": "¡Gracias!",
+    "sent": "Su mensaje se ha enviado.",
+    "errors": {
+      "confirmHuman": "Confirme que no es un robot.",
+      "invalid": "Revise los datos introducidos.",
+      "invalidEmail": "La dirección de correo electrónico no es válida.",
+      "messageTooShort": "El mensaje debe tener al menos 10 caracteres.",
+      "messageTooLong": "El mensaje es demasiado largo.",
+      "robotCheckFailed": "No hemos podido confirmar que no es un robot. Inténtelo de nuevo.",
+      "sendFailed": "No se ha podido enviar el mensaje. Inténtelo más tarde."
+    }
+  },
+  "Cookies": {
+    "text": "Este sitio utiliza cookies de análisis que ayudan a mejorarlo. Puede aceptarlas o rechazarlas.",
+    "accept": "Aceptar",
+    "decline": "Rechazar"
+  },
+  "NotFound": {
+    "text": "Página no encontrada.",
+    "home": "Ir a la página de inicio"
+  },
+  "Help": {
+    "title": "Ayuda",
+    "description": "Cómo leer, buscar y guardar citas en el sitio de la Sagrada Biblia"
+  },
+  "Books": {
+    "but": {
+      "title": "Génesis",
+      "full": "Génesis",
+      "short": "Gn"
+    },
+    "vyh": {
+      "title": "Éxodo",
+      "full": "Éxodo",
+      "short": "Ex"
+    },
+    "lev": {
+      "title": "Levítico",
+      "full": "Levítico",
+      "short": "Lv"
+    },
+    "chs": {
+      "title": "Números",
+      "full": "Números",
+      "short": "Nm"
+    },
+    "vtz": {
+      "title": "Deuteronomio",
+      "full": "Deuteronomio",
+      "short": "Dt"
+    },
+    "nav": {
+      "title": "Josué",
+      "full": "Josué",
+      "short": "Jos"
+    },
+    "sud": {
+      "title": "Jueces",
+      "full": "Jueces",
+      "short": "Jue"
+    },
+    "rut": {
+      "title": "Rut",
+      "full": "Rut",
+      "short": "Rut"
+    },
+    "sam1": {
+      "title": "1 Samuel",
+      "full": "1 Samuel",
+      "short": "1 Sam"
+    },
+    "sam2": {
+      "title": "2 Samuel",
+      "full": "2 Samuel",
+      "short": "2 Sam"
+    },
+    "car1": {
+      "title": "1 Reyes",
+      "full": "1 Reyes",
+      "short": "1 Re"
+    },
+    "car2": {
+      "title": "2 Reyes",
+      "full": "2 Reyes",
+      "short": "2 Re"
+    },
+    "hr1": {
+      "title": "1 Crónicas",
+      "full": "1 Crónicas",
+      "short": "1 Cr"
+    },
+    "hr2": {
+      "title": "2 Crónicas",
+      "full": "2 Crónicas",
+      "short": "2 Cr"
+    },
+    "ezry": {
+      "title": "Esdras",
+      "full": "Esdras",
+      "short": "Esd"
+    },
+    "neem": {
+      "title": "Nehemías",
+      "full": "Nehemías",
+      "short": "Neh"
+    },
+    "tov": {
+      "title": "Tobías",
+      "full": "Tobías",
+      "short": "Tob"
+    },
+    "jdt": {
+      "title": "Judit",
+      "full": "Judit",
+      "short": "Jdt"
+    },
+    "est": {
+      "title": "Ester",
+      "full": "Ester",
+      "short": "Est"
+    },
+    "mak1": {
+      "title": "1 Macabeos",
+      "full": "1 Macabeos",
+      "short": "1 Mac"
+    },
+    "mak2": {
+      "title": "2 Macabeos",
+      "full": "2 Macabeos",
+      "short": "2 Mac"
+    },
+    "iov": {
+      "title": "Job",
+      "full": "Job",
+      "short": "Job"
+    },
+    "psal": {
+      "title": "Salmos",
+      "full": "Salmos",
+      "short": "Sal"
+    },
+    "pryp": {
+      "title": "Proverbios",
+      "full": "Proverbios",
+      "short": "Prov"
+    },
+    "prp": {
+      "title": "Eclesiastés",
+      "full": "Eclesiastés",
+      "short": "Ecl"
+    },
+    "pisn": {
+      "title": "Cantar de los Cantares",
+      "full": "Cantar de los Cantares",
+      "short": "Cant"
+    },
+    "mudr": {
+      "title": "Sabiduría",
+      "full": "Sabiduría",
+      "short": "Sab"
+    },
+    "syr": {
+      "title": "Eclesiástico",
+      "full": "Eclesiástico",
+      "short": "Eclo"
+    },
+    "isaj": {
+      "title": "Isaías",
+      "full": "Isaías",
+      "short": "Is"
+    },
+    "jer": {
+      "title": "Jeremías",
+      "full": "Jeremías",
+      "short": "Jer"
+    },
+    "pla": {
+      "title": "Lamentaciones",
+      "full": "Lamentaciones",
+      "short": "Lam"
+    },
+    "var": {
+      "title": "Baruc",
+      "full": "Baruc",
+      "short": "Bar"
+    },
+    "lyst": {
+      "title": "Carta de Jeremías",
+      "full": "Carta de Jeremías",
+      "short": "CtJer"
+    },
+    "jez": {
+      "title": "Ezequiel",
+      "full": "Ezequiel",
+      "short": "Ez"
+    },
+    "dan": {
+      "title": "Daniel",
+      "full": "Daniel",
+      "short": "Dan"
+    },
+    "osija": {
+      "title": "Oseas",
+      "full": "Oseas",
+      "short": "Os"
+    },
+    "joil": {
+      "title": "Joel",
+      "full": "Joel",
+      "short": "Jl"
+    },
+    "amos": {
+      "title": "Amós",
+      "full": "Amós",
+      "short": "Am"
+    },
+    "avd": {
+      "title": "Abdías",
+      "full": "Abdías",
+      "short": "Abd"
+    },
+    "jona": {
+      "title": "Jonás",
+      "full": "Jonás",
+      "short": "Jon"
+    },
+    "mih": {
+      "title": "Miqueas",
+      "full": "Miqueas",
+      "short": "Miq"
+    },
+    "naum": {
+      "title": "Nahúm",
+      "full": "Nahúm",
+      "short": "Nah"
+    },
+    "avak": {
+      "title": "Habacuc",
+      "full": "Habacuc",
+      "short": "Hab"
+    },
+    "sof": {
+      "title": "Sofonías",
+      "full": "Sofonías",
+      "short": "Sof"
+    },
+    "agg": {
+      "title": "Ageo",
+      "full": "Ageo",
+      "short": "Ag"
+    },
+    "zah": {
+      "title": "Zacarías",
+      "full": "Zacarías",
+      "short": "Zac"
+    },
+    "mal": {
+      "title": "Malaquías",
+      "full": "Malaquías",
+      "short": "Mal"
+    },
+    "mat": {
+      "title": "Mateo",
+      "full": "Evangelio según san Mateo",
+      "short": "Mt"
+    },
+    "mar": {
+      "title": "Marcos",
+      "full": "Evangelio según san Marcos",
+      "short": "Mc"
+    },
+    "luk": {
+      "title": "Lucas",
+      "full": "Evangelio según san Lucas",
+      "short": "Lc"
+    },
+    "ioan": {
+      "title": "Juan",
+      "full": "Evangelio según san Juan",
+      "short": "Jn"
+    },
+    "dij": {
+      "title": "Hechos de los Apóstoles",
+      "full": "Hechos de los Apóstoles",
+      "short": "Hch"
+    },
+    "rym": {
+      "title": "Romanos",
+      "full": "Carta de san Pablo a los Romanos",
+      "short": "Rom"
+    },
+    "kor1": {
+      "title": "1 Corintios",
+      "full": "Primera carta de san Pablo a los Corintios",
+      "short": "1 Cor"
+    },
+    "kor2": {
+      "title": "2 Corintios",
+      "full": "Segunda carta de san Pablo a los Corintios",
+      "short": "2 Cor"
+    },
+    "gal": {
+      "title": "Gálatas",
+      "full": "Carta de san Pablo a los Gálatas",
+      "short": "Gál"
+    },
+    "efes": {
+      "title": "Efesios",
+      "full": "Carta de san Pablo a los Efesios",
+      "short": "Ef"
+    },
+    "fyl": {
+      "title": "Filipenses",
+      "full": "Carta de san Pablo a los Filipenses",
+      "short": "Flp"
+    },
+    "kol": {
+      "title": "Colosenses",
+      "full": "Carta de san Pablo a los Colosenses",
+      "short": "Col"
+    },
+    "sol1": {
+      "title": "1 Tesalonicenses",
+      "full": "Primera carta de san Pablo a los Tesalonicenses",
+      "short": "1 Tes"
+    },
+    "sol2": {
+      "title": "2 Tesalonicenses",
+      "full": "Segunda carta de san Pablo a los Tesalonicenses",
+      "short": "2 Tes"
+    },
+    "tym1": {
+      "title": "1 Timoteo",
+      "full": "Primera carta de san Pablo a Timoteo",
+      "short": "1 Tim"
+    },
+    "tym2": {
+      "title": "2 Timoteo",
+      "full": "Segunda carta de san Pablo a Timoteo",
+      "short": "2 Tim"
+    },
+    "tyt": {
+      "title": "Tito",
+      "full": "Carta de san Pablo a Tito",
+      "short": "Tit"
+    },
+    "flm": {
+      "title": "Filemón",
+      "full": "Carta de san Pablo a Filemón",
+      "short": "Flm"
+    },
+    "evr": {
+      "title": "Hebreos",
+      "full": "Carta a los Hebreos",
+      "short": "Heb"
+    },
+    "jak": {
+      "title": "Santiago",
+      "full": "Carta de Santiago",
+      "short": "Sant"
+    },
+    "pet1": {
+      "title": "1 Pedro",
+      "full": "Primera carta de san Pedro",
+      "short": "1 Pe"
+    },
+    "pet2": {
+      "title": "2 Pedro",
+      "full": "Segunda carta de san Pedro",
+      "short": "2 Pe"
+    },
+    "iva1": {
+      "title": "1 Juan",
+      "full": "Primera carta de san Juan",
+      "short": "1 Jn"
+    },
+    "iva2": {
+      "title": "2 Juan",
+      "full": "Segunda carta de san Juan",
+      "short": "2 Jn"
+    },
+    "iva3": {
+      "title": "3 Juan",
+      "full": "Tercera carta de san Juan",
+      "short": "3 Jn"
+    },
+    "jud": {
+      "title": "Judas",
+      "full": "Carta de san Judas",
+      "short": "Jds"
+    },
+    "odkr": {
+      "title": "Apocalipsis",
+      "full": "Apocalipsis",
+      "short": "Ap"
+    }
+  }
+}

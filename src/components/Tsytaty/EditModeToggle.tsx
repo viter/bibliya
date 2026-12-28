@@ -1,10 +1,12 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { SettingsIcon } from 'lucide-react';
 import { useEditModeStore } from '@/store/editModeStore';
 import { cn } from '@/lib/utils';
 
 export default function EditModeToggle() {
+  const t = useTranslations('Quotes');
   const editMode = useEditModeStore((s) => s.editMode);
   const toggleEditMode = useEditModeStore((s) => s.toggleEditMode);
 
@@ -13,7 +15,7 @@ export default function EditModeToggle() {
       type="button"
       onClick={toggleEditMode}
       aria-pressed={editMode}
-      title={editMode ? 'Завершити редагування' : 'Редагувати категорії'}
+      title={editMode ? t('finishEditing') : t('editCategories')}
       className={cn(
         'flex items-center justify-center w-8 h-8 rounded-full cursor-pointer shrink-0',
         editMode

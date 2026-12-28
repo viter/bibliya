@@ -1,0 +1,546 @@
+{
+  "Site": {
+    "name": "Holy Bible",
+    "description": "The Holy Bible in the Douay-Rheims translation",
+    "translation": "Douay-Rheims translation"
+  },
+  "Common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "close": "Close",
+    "send": "Send"
+  },
+  "Nav": {
+    "search": "Search",
+    "quotes": "Quotes",
+    "myQuotes": "My quotes",
+    "home": "Back to the home page",
+    "palette": "Color scheme",
+    "theme": "Theme",
+    "language": "Language",
+    "help": "Help",
+    "feedback": "Feedback",
+    "signIn": "Sign in",
+    "signOut": "Sign out ({name})"
+  },
+  "Palettes": {
+    "parchment": "Warm Parchment",
+    "slate": "Slate",
+    "forest": "Forest Parchment",
+    "verdigris": "Verdigris",
+    "midnight": "Midnight Quill",
+    "byzantine": "Byzantium",
+    "indigo": "Evening Indigo",
+    "rose": "Rose Manuscript",
+    "ink": "Ink and Paper",
+    "olive": "Olive Scriptorium"
+  },
+  "Testaments": {
+    "sz": "Old Testament",
+    "nz": "New Testament"
+  },
+  "BookGroups": {
+    "pentateuch": "Pentateuch:",
+    "historical": "Historical Books:",
+    "poetic": "Poetic Books:",
+    "prophets": "Prophets:",
+    "gospels": "Gospels:",
+    "letters": "Letters:",
+    "paul": "Paul:",
+    "peter": "Peter:",
+    "john": "John:"
+  },
+  "BookPage": {
+    "description": "{title} — {testament}. Read online in the Douay-Rheims translation."
+  },
+  "Search": {
+    "title": "Search",
+    "submit": "Search",
+    "required": "Enter a word or phrase to search for.",
+    "tooShort": "The search phrase must be at least 3 characters long.",
+    "tooLong": "The search phrase is too long.",
+    "results": "Search results",
+    "noResults": "Nothing was found for “{query}”. Check the spelling, or try other words or a wider search.",
+    "pages": "Result pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {page}"
+  },
+  "Quotes": {
+    "title": "My quotes",
+    "emptyFiltered": "There are no quotes in the selected categories.",
+    "empty": "You don’t have any quotes yet.",
+    "copy": "Copy",
+    "create": "Create a quote",
+    "newQuote": "New quote",
+    "copyQuote": "Copy quote",
+    "deleteQuote": "Delete quote",
+    "confirmDeleteQuote": "Delete this quote?",
+    "categories": "Categories",
+    "quoteCategories": "Quote categories",
+    "noCategories": "No categories",
+    "uncategorized": "Uncategorized",
+    "addCategory": "Add category",
+    "newCategory": "New category",
+    "editCategory": "Edit category",
+    "editCategories": "Edit categories",
+    "finishEditing": "Finish editing",
+    "deleteCategory": "Delete category",
+    "confirmDeleteCategory": "Delete the category “{name}”?",
+    "cannotDeleteCategory": "Can’t delete: this category contains quotes",
+    "errors": {
+      "createCategoryFailed": "The category could not be created.",
+      "categoryNameRequired": "Enter a category name.",
+      "duplicateCategory": "A category with this name already exists.",
+      "quoteTextRequired": "Enter the text of the quote.",
+      "quoteNotFound": "Quote not found.",
+      "categoryNotEmpty": "A category that contains quotes can’t be deleted."
+    }
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "signUpTitle": "Sign up",
+    "resetTitle": "Reset password",
+    "forgotTitle": "Forgot password",
+    "or": "or",
+    "google": "Continue with Google",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "forgotPassword": "Forgot your password?",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "noAccount": "Don’t have an account?",
+    "haveAccount": "Already have an account?",
+    "rememberedPassword": "Remembered your password?",
+    "backToSignIn": "Back to sign in",
+    "nameTooShort": "Your name must be at least 2 characters long.",
+    "nameTooLong": "Your name is too long.",
+    "invalidEmail": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Your password must be at least 8 characters long.",
+    "passwordMismatch": "The passwords don’t match.",
+    "emailNotVerified": "Your email address hasn’t been confirmed yet. We’ve sent you a new confirmation link.",
+    "signInFailed": "Couldn’t sign you in. Check your details and try again.",
+    "signUpFailed": "Couldn’t create your account. Please try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "resetFailed": "Couldn’t reset your password. Please try again.",
+    "confirmEmailTitle": "Confirm your email",
+    "confirmEmailText": "We’ve sent a confirmation link to your email address. Follow it to finish signing up.",
+    "checkEmailTitle": "Check your email",
+    "checkEmailText": "If this email address is registered, we’ve sent it a link to reset the password.",
+    "forgotText": "Enter your email address and we’ll send you a link to reset your password.",
+    "sendLink": "Send link",
+    "linkInvalidTitle": "Invalid link",
+    "linkInvalidText": "This password reset link is invalid or has expired.",
+    "requestNewLink": "Request a new link",
+    "passwordChangedTitle": "Password changed",
+    "passwordChangedText": "Taking you to the sign-in page...",
+    "saveNewPassword": "Save new password"
+  },
+  "Feedback": {
+    "title": "Feedback",
+    "name": "Name (optional)",
+    "email": "Email for a reply (optional)",
+    "message": "Message",
+    "thanks": "Thank you!",
+    "sent": "Your message has been sent.",
+    "errors": {
+      "confirmHuman": "Confirm that you’re not a robot.",
+      "invalid": "Check the details you entered.",
+      "invalidEmail": "The email address isn’t valid.",
+      "messageTooShort": "The message must be at least 10 characters long.",
+      "messageTooLong": "The message is too long.",
+      "robotCheckFailed": "We couldn’t confirm that you’re not a robot. Please try again.",
+      "sendFailed": "Your message couldn’t be sent. Please try again later."
+    }
+  },
+  "Cookies": {
+    "text": "This site uses analytics cookies to help improve it. You can accept or decline them.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "NotFound": {
+    "text": "Page not found.",
+    "home": "Go to the home page"
+  },
+  "Help": {
+    "title": "Help",
+    "description": "How to read, search and save quotes on the Holy Bible website"
+  },
+  "Books": {
+    "but": {
+      "title": "Genesis",
+      "full": "Genesis",
+      "short": "Gen"
+    },
+    "vyh": {
+      "title": "Exodus",
+      "full": "Exodus",
+      "short": "Ex"
+    },
+    "lev": {
+      "title": "Leviticus",
+      "full": "Leviticus",
+      "short": "Lev"
+    },
+    "chs": {
+      "title": "Numbers",
+      "full": "Numbers",
+      "short": "Num"
+    },
+    "vtz": {
+      "title": "Deuteronomy",
+      "full": "Deuteronomy",
+      "short": "Deut"
+    },
+    "nav": {
+      "title": "Joshua",
+      "full": "Joshua",
+      "short": "Josh"
+    },
+    "sud": {
+      "title": "Judges",
+      "full": "Judges",
+      "short": "Judg"
+    },
+    "rut": {
+      "title": "Ruth",
+      "full": "Ruth",
+      "short": "Ruth"
+    },
+    "sam1": {
+      "title": "1 Samuel",
+      "full": "1 Samuel",
+      "short": "1 Sam"
+    },
+    "sam2": {
+      "title": "2 Samuel",
+      "full": "2 Samuel",
+      "short": "2 Sam"
+    },
+    "car1": {
+      "title": "1 Kings",
+      "full": "1 Kings",
+      "short": "1 Kgs"
+    },
+    "car2": {
+      "title": "2 Kings",
+      "full": "2 Kings",
+      "short": "2 Kgs"
+    },
+    "hr1": {
+      "title": "1 Chronicles",
+      "full": "1 Chronicles",
+      "short": "1 Chr"
+    },
+    "hr2": {
+      "title": "2 Chronicles",
+      "full": "2 Chronicles",
+      "short": "2 Chr"
+    },
+    "ezry": {
+      "title": "Ezra",
+      "full": "Ezra",
+      "short": "Ezra"
+    },
+    "neem": {
+      "title": "Nehemiah",
+      "full": "Nehemiah",
+      "short": "Neh"
+    },
+    "tov": {
+      "title": "Tobit",
+      "full": "Tobit",
+      "short": "Tob"
+    },
+    "jdt": {
+      "title": "Judith",
+      "full": "Judith",
+      "short": "Jdt"
+    },
+    "est": {
+      "title": "Esther",
+      "full": "Esther",
+      "short": "Esth"
+    },
+    "mak1": {
+      "title": "1 Maccabees",
+      "full": "1 Maccabees",
+      "short": "1 Macc"
+    },
+    "mak2": {
+      "title": "2 Maccabees",
+      "full": "2 Maccabees",
+      "short": "2 Macc"
+    },
+    "iov": {
+      "title": "Job",
+      "full": "Job",
+      "short": "Job"
+    },
+    "psal": {
+      "title": "Psalms",
+      "full": "Psalms",
+      "short": "Ps"
+    },
+    "pryp": {
+      "title": "Proverbs",
+      "full": "Proverbs",
+      "short": "Prov"
+    },
+    "prp": {
+      "title": "Ecclesiastes",
+      "full": "Ecclesiastes",
+      "short": "Eccl"
+    },
+    "pisn": {
+      "title": "Song of Songs",
+      "full": "Song of Songs",
+      "short": "Song"
+    },
+    "mudr": {
+      "title": "Wisdom",
+      "full": "Wisdom",
+      "short": "Wis"
+    },
+    "syr": {
+      "title": "Sirach",
+      "full": "Sirach",
+      "short": "Sir"
+    },
+    "isaj": {
+      "title": "Isaiah",
+      "full": "Isaiah",
+      "short": "Isa"
+    },
+    "jer": {
+      "title": "Jeremiah",
+      "full": "Jeremiah",
+      "short": "Jer"
+    },
+    "pla": {
+      "title": "Lamentations",
+      "full": "Lamentations",
+      "short": "Lam"
+    },
+    "var": {
+      "title": "Baruch",
+      "full": "Baruch",
+      "short": "Bar"
+    },
+    "lyst": {
+      "title": "Letter of Jeremiah",
+      "full": "Letter of Jeremiah",
+      "short": "Let Jer"
+    },
+    "jez": {
+      "title": "Ezekiel",
+      "full": "Ezekiel",
+      "short": "Ezek"
+    },
+    "dan": {
+      "title": "Daniel",
+      "full": "Daniel",
+      "short": "Dan"
+    },
+    "osija": {
+      "title": "Hosea",
+      "full": "Hosea",
+      "short": "Hos"
+    },
+    "joil": {
+      "title": "Joel",
+      "full": "Joel",
+      "short": "Joel"
+    },
+    "amos": {
+      "title": "Amos",
+      "full": "Amos",
+      "short": "Amos"
+    },
+    "avd": {
+      "title": "Obadiah",
+      "full": "Obadiah",
+      "short": "Obad"
+    },
+    "jona": {
+      "title": "Jonah",
+      "full": "Jonah",
+      "short": "Jonah"
+    },
+    "mih": {
+      "title": "Micah",
+      "full": "Micah",
+      "short": "Mic"
+    },
+    "naum": {
+      "title": "Nahum",
+      "full": "Nahum",
+      "short": "Nah"
+    },
+    "avak": {
+      "title": "Habakkuk",
+      "full": "Habakkuk",
+      "short": "Hab"
+    },
+    "sof": {
+      "title": "Zephaniah",
+      "full": "Zephaniah",
+      "short": "Zeph"
+    },
+    "agg": {
+      "title": "Haggai",
+      "full": "Haggai",
+      "short": "Hag"
+    },
+    "zah": {
+      "title": "Zechariah",
+      "full": "Zechariah",
+      "short": "Zech"
+    },
+    "mal": {
+      "title": "Malachi",
+      "full": "Malachi",
+      "short": "Mal"
+    },
+    "mat": {
+      "title": "Matthew",
+      "full": "Gospel of Matthew",
+      "short": "Mt"
+    },
+    "mar": {
+      "title": "Mark",
+      "full": "Gospel of Mark",
+      "short": "Mk"
+    },
+    "luk": {
+      "title": "Luke",
+      "full": "Gospel of Luke",
+      "short": "Lk"
+    },
+    "ioan": {
+      "title": "John",
+      "full": "Gospel of John",
+      "short": "Jn"
+    },
+    "dij": {
+      "title": "Acts of the Apostles",
+      "full": "Acts of the Apostles",
+      "short": "Acts"
+    },
+    "rym": {
+      "title": "Romans",
+      "full": "Letter of Paul to the Romans",
+      "short": "Rom"
+    },
+    "kor1": {
+      "title": "1 Corinthians",
+      "full": "First Letter of Paul to the Corinthians",
+      "short": "1 Cor"
+    },
+    "kor2": {
+      "title": "2 Corinthians",
+      "full": "Second Letter of Paul to the Corinthians",
+      "short": "2 Cor"
+    },
+    "gal": {
+      "title": "Galatians",
+      "full": "Letter of Paul to the Galatians",
+      "short": "Gal"
+    },
+    "efes": {
+      "title": "Ephesians",
+      "full": "Letter of Paul to the Ephesians",
+      "short": "Eph"
+    },
+    "fyl": {
+      "title": "Philippians",
+      "full": "Letter of Paul to the Philippians",
+      "short": "Phil"
+    },
+    "kol": {
+      "title": "Colossians",
+      "full": "Letter of Paul to the Colossians",
+      "short": "Col"
+    },
+    "sol1": {
+      "title": "1 Thessalonians",
+      "full": "First Letter of Paul to the Thessalonians",
+      "short": "1 Thess"
+    },
+    "sol2": {
+      "title": "2 Thessalonians",
+      "full": "Second Letter of Paul to the Thessalonians",
+      "short": "2 Thess"
+    },
+    "tym1": {
+      "title": "1 Timothy",
+      "full": "First Letter of Paul to Timothy",
+      "short": "1 Tim"
+    },
+    "tym2": {
+      "title": "2 Timothy",
+      "full": "Second Letter of Paul to Timothy",
+      "short": "2 Tim"
+    },
+    "tyt": {
+      "title": "Titus",
+      "full": "Letter of Paul to Titus",
+      "short": "Titus"
+    },
+    "flm": {
+      "title": "Philemon",
+      "full": "Letter of Paul to Philemon",
+      "short": "Phlm"
+    },
+    "evr": {
+      "title": "Hebrews",
+      "full": "Letter to the Hebrews",
+      "short": "Heb"
+    },
+    "jak": {
+      "title": "James",
+      "full": "Letter of James",
+      "short": "Jas"
+    },
+    "pet1": {
+      "title": "1 Peter",
+      "full": "First Letter of Peter",
+      "short": "1 Pet"
+    },
+    "pet2": {
+      "title": "2 Peter",
+      "full": "Second Letter of Peter",
+      "short": "2 Pet"
+    },
+    "iva1": {
+      "title": "1 John",
+      "full": "First Letter of John",
+      "short": "1 Jn"
+    },
+    "iva2": {
+      "title": "2 John",
+      "full": "Second Letter of John",
+      "short": "2 Jn"
+    },
+    "iva3": {
+      "title": "3 John",
+      "full": "Third Letter of John",
+      "short": "3 Jn"
+    },
+    "jud": {
+      "title": "Jude",
+      "full": "Letter of Jude",
+      "short": "Jude"
+    },
+    "odkr": {
+      "title": "Revelation",
+      "full": "Revelation",
+      "short": "Rev"
+    }
+  }
+}

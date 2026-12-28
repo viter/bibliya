@@ -9,19 +9,34 @@ const FEEDBACK_TO = 'bibliya.in.ua@gmail.com';
 const MIN_FILL_MS = 3000;
 
 const feedbackSchema = z.object({
-  name: z.string().trim().max(100),
-  email: z.union([z.literal(''), z.email('Невірна адреса електронної пошти.')]),
+  name: z.string().trim().max(100, 'invalid'),
+  email: z.union([z.literal(''), z.email('invalidEmail')]),
   message: z
     .string()
     .trim()
-    .min(10, 'Повідомлення має містити щонайменше 10 символів.')
-    .max(5000, 'Повідомлення занадто довге.'),
+    .min(10, 'messageTooShort')
+    .max(5000, 'messageTooLong'),
   website: z.string(), // honeypot, must stay empty
   startedAt: z.number(),
   token: z.string(),
 });
 
+// Keys of `Feedback.errors` in messages/*.json, translated by the client.
+type ValidationError = 'invalid' | 'invalidEmail' | 'messageTooShort' | 'messageTooLong';
+type FeedbackError = ValidationError | 'robotCheckFailed' | 'sendFailed';
+
 export type FeedbackInput = z.input<typeof feedbackSchema>;
+
+function toValidationError(message: string): ValidationError {
+  switch (message) {
+    case 'invalidEmail':
+    case 'messageTooShort':
+    case 'messageTooLong':
+      return message;
+    default:
+      return 'invalid';
+  }
+}
 
 async function verifyTurnstile(token: string, ip: string | null): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
@@ -42,9 +57,9 @@ async function verifyTurnstile(token: string, ip: string | null): Promise<boolea
   }
 }
 
-export async function sendFeedback(input: FeedbackInput): Promise<{ error?: string }> {
+export async function sendFeedback(input: FeedbackInput): Promise<{ error?: FeedbackError }> {
   const parsed = feedbackSchema.safeParse(input);
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  if (!parsed.success) return { error: toValidationError(parsed.error.issues[0].message) };
 
   const { name, email, message, website, startedAt, token } = parsed.data;
 
@@ -55,7 +70,7 @@ export async function sendFeedback(input: FeedbackInput): Promise<{ error?: stri
   const ip = headerList.get('cf-connecting-ip') ?? headerList.get('x-forwarded-for')?.split(',')[0].trim() ?? null;
 
   if (!(await verifyTurnstile(token, ip))) {
-    return { error: 'Не вдалося підтвердити, що ви не робот. Спробуйте ще раз.' };
+    return { error: 'robotCheckFailed' };
   }
 
   const { error } = await resend.emails.send({
@@ -66,6 +81,6 @@ export async function sendFeedback(input: FeedbackInput): Promise<{ error?: stri
     text: [`Ім'я: ${name || '—'}`, `Email: ${email || '—'}`, '', message].join('\n'),
   });
 
-  if (error) return { error: 'Не вдалося надіслати повідомлення. Спробуйте пізніше.' };
+  if (error) return { error: 'sendFailed' };
   return {};
 }

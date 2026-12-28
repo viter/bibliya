@@ -1,12 +1,9 @@
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 import type { JSX } from 'react';
+import type { Zavit } from '@/utils/knyhy';
 import { ScrollArea } from './ui/scroll-area';
-
-const title = {
-  sz: 'Старий Завіт',
-  nz: 'Новий Завіт',
-};
 
 const img = {
   sz: '/sz.jpg',
@@ -18,22 +15,24 @@ export default function KnyhaCard({
   knyha,
 }: Readonly<{
   children: React.ReactNode;
-  knyha: string;
+  knyha: Zavit;
 }>): JSX.Element {
+  const t = useTranslations('Testaments');
+
   return (
     <div className="flex flex-col h-[min(80vh,calc(100dvh-10rem))] max-h-245 lg:shadow-md w-full md:w-85 lg:w-120 xl:w-160 md:p-5 bg-card p-2 rounded-lg mb-5">
       <div className="flex items-center gap-7 shrink-0">
         <div className="bg-muted w-20 h-20 lg:w-30 lg:h-30 rounded-full p-1">
           <Image
-            src={img[knyha as keyof typeof img]}
+            src={img[knyha]}
             width={80}
             height={200}
-            alt={title[knyha as keyof typeof title]}
+            alt={t(knyha)}
             className="rounded-full w-20 lg:w-30"
           />
         </div>
         <h2 className="text-center text-2xl lg:text-4xl font-bold text-foreground mb-3">
-          {title[knyha as keyof typeof title]}
+          {t(knyha)}
         </h2>
       </div>
 

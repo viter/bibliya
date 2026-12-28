@@ -1,9 +1,10 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { useOverlayStore } from '@/store/overlayStore';
-import { updateQuoteKatehoriyi } from '@/app/(main)/tsytaty/actions';
+import { updateQuoteKatehoriyi } from '@/app/[locale]/(main)/tsytaty/actions';
 import CategoryCheckboxList from './CategoryCheckboxList';
 
 interface QuoteCategoriesFormProps {
@@ -17,6 +18,8 @@ export default function QuoteCategoriesForm({
   allKatehoriyi,
   selectedIds,
 }: QuoteCategoriesFormProps) {
+  const t = useTranslations('Quotes');
+  const tCommon = useTranslations('Common');
   const [selected, setSelected] = useState<number[]>(selectedIds);
   const [isPending, startTransition] = useTransition();
   const closeOverlay = useOverlayStore((s) => s.closeOverlay);
@@ -30,7 +33,7 @@ export default function QuoteCategoriesForm({
 
   return (
     <div className="p-4">
-      <h2 className="text-lg font-semibold text-foreground mb-3">Категорії цитати</h2>
+      <h2 className="text-lg font-semibold text-foreground mb-3">{t('quoteCategories')}</h2>
       <CategoryCheckboxList
         allKatehoriyi={allKatehoriyi}
         selected={selected}
@@ -38,10 +41,10 @@ export default function QuoteCategoriesForm({
       />
       <div className="flex justify-end gap-2 mt-4">
         <Button type="button" variant="outline" onClick={closeOverlay}>
-          Скасувати
+          {tCommon('cancel')}
         </Button>
         <Button type="button" onClick={handleSave} disabled={isPending}>
-          Зберегти
+          {tCommon('save')}
         </Button>
       </div>
     </div>

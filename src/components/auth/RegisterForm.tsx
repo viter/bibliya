@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 import { authClient } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
@@ -19,31 +20,35 @@ import {
 } from '@/components/ui/form';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 
-const registerSchema = z
-  .object({
-    name: z
-      .string()
-      .min(2, { message: "Ім'я має містити принаймні 2 символи." })
-      .max(255, { message: "Ім'я надто довге." }),
-    email: z.email({ message: 'Введіть коректну електронну пошту.' }),
-    password: z.string().min(8, { message: 'Пароль має містити принаймні 8 символів.' }),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Паролі не співпадають.',
-    path: ['confirmPassword'],
-  });
+const createRegisterSchema = (t: ReturnType<typeof useTranslations<'Auth'>>) =>
+  z
+    .object({
+      name: z
+        .string()
+        .min(2, { message: t('nameTooShort') })
+        .max(255, { message: t('nameTooLong') }),
+      email: z.email({ message: t('invalidEmail') }),
+      password: z.string().min(8, { message: t('passwordTooShort') }),
+      confirmPassword: z.string(),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('passwordMismatch'),
+      path: ['confirmPassword'],
+    });
+
+type FormValues = z.infer<ReturnType<typeof createRegisterSchema>>;
 
 export function RegisterForm() {
+  const t = useTranslations('Auth');
   const [serverError, setServerError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  const form = useForm<z.infer<typeof registerSchema>>({
-    resolver: zodResolver(registerSchema),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(createRegisterSchema(t)),
     defaultValues: { name: '', email: '', password: '', confirmPassword: '' },
   });
 
-  async function onSubmit(values: z.infer<typeof registerSchema>) {
+  async function onSubmit(values: FormValues) {
     setServerError(null);
 
     const { error } = await authClient.signUp.email({
@@ -53,7 +58,7 @@ export function RegisterForm() {
     });
 
     if (error) {
-      setServerError(error.message ?? 'Не вдалося створити акаунт. Спробуйте ще раз.');
+      setServerError(error.message ?? t('signUpFailed'));
       return;
     }
 
@@ -63,16 +68,15 @@ export function RegisterForm() {
   if (sent) {
     return (
       <div className="bg-card rounded-lg shadow-md p-6 text-center">
-        <h2 className="text-xl font-semibold mb-3">Підтвердіть пошту</h2>
+        <h2 className="text-xl font-semibold mb-3">{t('confirmEmailTitle')}</h2>
         <p className="text-muted-foreground text-sm">
-          Ми надіслали лист із посиланням для підтвердження на вашу електронну пошту. Перейдіть за
-          посиланням, щоб завершити реєстрацію.
+          {t('confirmEmailText')}
         </p>
         <Link
           href="/uviyty"
           className="text-foreground underline underline-offset-4 text-sm mt-6 inline-block"
         >
-          Повернутися до входу
+          {t('backToSignIn')}
         </Link>
       </div>
     );
@@ -80,13 +84,13 @@ export function RegisterForm() {
 
   return (
     <div className="bg-card rounded-lg shadow-md p-6">
-      <h2 className="text-xl font-semibold text-center mb-6">Реєстрація</h2>
+      <h2 className="text-xl font-semibold text-center mb-6">{t('signUpTitle')}</h2>
 
       <GoogleSignInButton />
 
       <div className="flex items-center gap-3 my-6">
         <div className="h-px flex-1 bg-border" />
-        <span className="text-muted-foreground text-xs">або</span>
+        <span className="text-muted-foreground text-xs">{t('or')}</span>
         <div className="h-px flex-1 bg-border" />
       </div>
 
@@ -97,7 +101,7 @@ export function RegisterForm() {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Ім&apos;я</FormLabel>
+                <FormLabel>{t('name')}</FormLabel>
                 <FormControl>
                   <Input type="text" autoComplete="name" {...field} />
                 </FormControl>
@@ -111,7 +115,7 @@ export function RegisterForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Електронна пошта</FormLabel>
+                <FormLabel>{t('email')}</FormLabel>
                 <FormControl>
                   <Input type="email" autoComplete="email" {...field} />
                 </FormControl>
@@ -125,7 +129,7 @@ export function RegisterForm() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Пароль</FormLabel>
+                <FormLabel>{t('password')}</FormLabel>
                 <FormControl>
                   <Input type="password" autoComplete="new-password" {...field} />
                 </FormControl>
@@ -139,7 +143,7 @@ export function RegisterForm() {
             name="confirmPassword"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Підтвердіть пароль</FormLabel>
+                <FormLabel>{t('confirmPassword')}</FormLabel>
                 <FormControl>
                   <Input type="password" autoComplete="new-password" {...field} />
                 </FormControl>
@@ -151,15 +155,15 @@ export function RegisterForm() {
           {serverError && <p className="text-destructive text-sm">{serverError}</p>}
 
           <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-            Зареєструватися
+            {t('signUp')}
           </Button>
         </form>
       </Form>
 
       <p className="text-muted-foreground text-sm text-center mt-6">
-        Вже маєте акаунт?{' '}
+        {t('haveAccount')}{' '}
         <Link href="/uviyty" className="text-foreground underline underline-offset-4">
-          Увійти
+          {t('signIn')}
         </Link>
       </p>
     </div>

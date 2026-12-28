@@ -1,7 +1,10 @@
 'use client';
 
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useRouter, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
+import { useKatehoriyaName } from '@/lib/useKatehoriyaName';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import EditCategoryButton from './EditCategoryButton';
 import DeleteCategoryButton from './DeleteCategoryButton';
@@ -26,6 +29,8 @@ export default function CategoryTagsList({
   className,
   scrollClassName = 'max-h-64',
 }: CategoryTagsListProps) {
+  const t = useTranslations('Quotes');
+  const katehoriyaName = useKatehoriyaName();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -45,7 +50,7 @@ export default function CategoryTagsList({
   return (
     <div className={cn('flex flex-col', className)}>
       {katehoriyi.length === 0 ? (
-        <p className="text-muted-foreground text-sm">Немає категорій</p>
+        <p className="text-muted-foreground text-sm">{t('noCategories')}</p>
       ) : (
         <ScrollArea className={scrollClassName}>
           <div className="flex flex-col gap-2 pr-2">
@@ -64,7 +69,7 @@ export default function CategoryTagsList({
                         : 'bg-secondary text-secondary-foreground border-transparent hover:bg-accent',
                     )}
                   >
-                    {kat.katehoriya}
+                    {katehoriyaName(kat.katehoriya)}
                   </button>
                   <EditCategoryButton id={kat.id} name={kat.katehoriya} />
                   <DeleteCategoryButton
