@@ -54,6 +54,15 @@
   "BookPage": {
     "description": "{title} — {testament}. À lire en ligne dans la traduction d’Augustin Crampon."
   },
+  "Texts": {
+    "label": "Texte biblique",
+    "la": "Latin",
+    "he": "Hébreu",
+    "el": "Grec",
+    "masoretic": "Texte massorétique",
+    "modified": "Signes éditoriaux supprimés, numérotation adaptée.",
+    "download": "Télécharger ce texte"
+  },
   "Search": {
     "title": "Recherche",
     "submit": "Rechercher",

@@ -54,6 +54,15 @@
   "BookPage": {
     "description": "{title} — {testament}. Lea en línea la traducción de Félix Torres Amat."
   },
+  "Texts": {
+    "label": "Texto bíblico",
+    "la": "Latín",
+    "he": "Hebreo",
+    "el": "Griego",
+    "masoretic": "Texto masorético",
+    "modified": "Sin las marcas editoriales y con la numeración adaptada.",
+    "download": "Descargar este texto"
+  },
   "Search": {
     "title": "Buscar",
     "submit": "Buscar",

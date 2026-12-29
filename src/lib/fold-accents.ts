@@ -1,14 +1,14 @@
-const LIGATURES: Record<string, string> = { œ: 'oe', Œ: 'oe', æ: 'ae', Æ: 'ae' };
+const LIGATURES: Record<string, string> = { œ: 'oe', Œ: 'oe', æ: 'ae', Æ: 'ae', ß: 'ss', ẞ: 'ss' };
 
 /**
  * Lowercases, drops accents from Latin letters, and evens out ligatures and apostrophes, so
- * "corazon" finds "corazón" and "coeur" finds "cœur" like the database search does. Cyrillic
- * is left alone: "й" and "ї" are letters of their own.
+ * "corazon" finds "corazón", "coeur" finds "cœur" and "gross" finds "groß" like the database
+ * search does. Cyrillic is left alone: "й" and "ї" are letters of their own.
  */
 export function foldAccents(text: string): string {
   return text
     .normalize('NFC')
-    .replace(/[œŒæÆ]/g, (letter) => LIGATURES[letter])
+    .replace(/[œŒæÆßẞ]/g, (letter) => LIGATURES[letter])
     .replace(/[\u00C0-\u024F]/g, (letter) => letter.normalize('NFD')[0])
     .replace(/[‘’ʼ]/g, "'")
     .toLowerCase();

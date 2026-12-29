@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Knyha from '@/components/Knyha';
 import { pageAlternates } from '@/lib/alternates';
-import { prisma } from '@/lib/prisma';
+import { getChapters } from '@/lib/chapters';
 import { OG_LOCALES } from '@/lib/site';
 import { getKnyhaZavit, isKnyhaSlug, knyhaSlugs } from '@/utils/knyhy';
 
@@ -53,13 +53,8 @@ export default async function KnyhaPage(props: KnyhaParams) {
   const params = await props.params;
   if (!isKnyhaSlug(params.knyha)) notFound();
 
-  const data = await prisma.bibliya.findMany({
-    where: {
-      knyha: params.knyha,
-      lang: await getLocale(),
-    },
-    orderBy: { id: 'asc' },
-  });
+  const locale = await getLocale();
+  const data = await getChapters(params.knyha, locale);
 
-  return <Knyha knyha={params.knyha} data={data} />;
+  return <Knyha knyha={params.knyha} text={locale} data={data} />;
 }

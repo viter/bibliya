@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { locales } from '@/i18n/config';
 import { languageUrls, localizedUrl } from '@/lib/alternates';
+import { hasBook, originalTexts } from '@/lib/texts';
 import { knyhaSlugs } from '@/utils/knyhy';
 
 type Page = Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'> & { href: string };
@@ -13,6 +14,15 @@ const pages: Page[] = [
     changeFrequency: 'yearly',
     priority: 0.8,
   })),
+  ...knyhaSlugs.flatMap((slug) =>
+    originalTexts
+      .filter((text) => hasBook(text, slug))
+      .map((text): Page => ({
+        href: `/${slug}/${text}`,
+        changeFrequency: 'yearly',
+        priority: 0.5,
+      })),
+  ),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

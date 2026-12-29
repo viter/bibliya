@@ -89,6 +89,19 @@ export default function DopomohaEs(): JSX.Element {
             hacia abajo no abrirá el menú.
           </p>
         </Block>
+
+        <Block title="Latín, griego y hebreo">
+          <p>
+            También puede leer todos los libros en <strong>latín</strong> (la Vulgata) y en{' '}
+            <strong>griego</strong> (la Septuaginta y el Nuevo Testamento), y los libros de la
+            Biblia hebrea en <strong>hebreo</strong>. Abra un libro, haga clic en el icono del libro
+            abierto, arriba, y elija un texto: se abrirá el mismo capítulo.
+          </p>
+          <p>
+            En estos textos, la numeración de capítulos y versículos difiere en algunos lugares. La
+            búsqueda solo abarca la traducción en el idioma actual del sitio.
+          </p>
+        </Block>
       </Section>
 
       <Section id="poshuk" title="Búsqueda">
@@ -148,7 +161,8 @@ export default function DopomohaEs(): JSX.Element {
         </Bullets>
         <p>
           El botón que está junto a ellos muestra el idioma actual, por ejemplo <Ui>ES</Ui>. Haga
-          clic en él y elija otro idioma para abrir la misma página en ese idioma.
+          clic en él y elija otro idioma para abrir la misma página en ese idioma. Al principio, el
+          sitio se abre en el idioma de su navegador y después recuerda su elección.
         </p>
         <p>
           Al leer un libro en un teléfono, todos estos botones están dentro del menú de capítulos

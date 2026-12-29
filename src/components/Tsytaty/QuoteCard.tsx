@@ -37,7 +37,7 @@ export default function QuoteCard({
   return (
     <div className="bg-card p-4 rounded-lg shadow-md">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-foreground whitespace-pre-wrap text-justify">{renderTsytata(tsytata)}</p>
+        <p dir="auto" className="text-foreground whitespace-pre-wrap text-justify">{renderTsytata(tsytata)}</p>
         <div className="flex flex-col items-center gap-2 shrink-0">
           <CopyQuoteButton tsytata={tsytata} />
           <QuoteCategoriesButton

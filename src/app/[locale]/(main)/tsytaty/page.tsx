@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { requireSession } from '@/lib/dal';
 import { prisma } from '@/lib/prisma';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import TextCredit from '@/components/TextCredit';
 import QuoteCard from '@/components/Tsytaty/QuoteCard';
 import CategoriesFilter from '@/components/Tsytaty/CategoriesFilter';
 import CategoriesFilterButton from '@/components/Tsytaty/CategoriesFilterButton';
@@ -73,6 +74,7 @@ export default async function TsytatyPage(props: SearchParamsProps): Promise<JSX
                 ))}
               </div>
             )}
+            {tsytaty.length > 0 && <TextCredit className="p-2" />}
           </ScrollArea>
         </div>
 

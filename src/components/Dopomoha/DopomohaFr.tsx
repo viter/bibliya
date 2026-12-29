@@ -91,6 +91,19 @@ export default function DopomohaFr(): JSX.Element {
             bas n’ouvre donc pas le menu.
           </p>
         </Block>
+
+        <Block title="Latin, grec et hébreu">
+          <p>
+            Vous pouvez aussi lire tous les livres en <strong>latin</strong> (la Vulgate) et en{' '}
+            <strong>grec</strong> (la Septante et le Nouveau Testament), et les livres de la Bible
+            hébraïque en <strong>hébreu</strong>. Ouvrez un livre, cliquez sur l’icône du livre
+            ouvert en haut et choisissez un texte : le même chapitre s’ouvre.
+          </p>
+          <p>
+            Dans ces textes, la numérotation des chapitres et des versets diffère par endroits. La
+            recherche ne porte que sur la traduction dans la langue actuelle du site.
+          </p>
+        </Block>
       </Section>
 
       <Section id="poshuk" title="Recherche">
@@ -149,7 +162,8 @@ export default function DopomohaFr(): JSX.Element {
         </Bullets>
         <p>
           Le bouton voisin affiche la langue actuelle, par exemple <Ui>FR</Ui>. Cliquez dessus et
-          choisissez une autre langue pour ouvrir la même page dans cette langue.
+          choisissez une autre langue pour ouvrir la même page dans cette langue. Au départ, le site
+          s’ouvre dans la langue de votre navigateur, puis il retient votre choix.
         </p>
         <p>
           Lorsque vous lisez un livre sur un téléphone, tous ces boutons se trouvent dans le menu

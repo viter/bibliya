@@ -83,6 +83,58 @@ const templates: Record<Locale, Record<EmailKind, EmailTemplate>> = {
         'Le lien est valable pendant 1 heure. Si vous ne vous êtes pas inscrit sur ce site, vous pouvez ignorer ce message.',
     },
   },
+  it: {
+    resetPassword: {
+      subject: 'Reimposta la password — Sacra Bibbia',
+      greeting: (name) => `Ciao ${name},`,
+      intro:
+        'Abbiamo ricevuto una richiesta di reimpostazione della password del tuo account. Apri il link qui sotto per scegliere una nuova password:',
+      outro:
+        'Il link è valido per 1 ora. Se non hai fatto questa richiesta, puoi ignorare questo messaggio.',
+    },
+    verifyEmail: {
+      subject: 'Conferma il tuo indirizzo email — Sacra Bibbia',
+      greeting: (name) => `Ciao ${name},`,
+      intro:
+        'Grazie per la registrazione. Conferma il tuo indirizzo email aprendo il link qui sotto:',
+      outro:
+        'Il link è valido per 1 ora. Se non ti sei registrato su questo sito, puoi ignorare questo messaggio.',
+    },
+  },
+  de: {
+    resetPassword: {
+      subject: 'Passwort zurücksetzen — Heilige Schrift',
+      greeting: (name) => `Guten Tag ${name},`,
+      intro:
+        'wir haben eine Anfrage erhalten, das Passwort Ihres Kontos zurückzusetzen. Öffnen Sie den folgenden Link, um ein neues Passwort festzulegen:',
+      outro:
+        'Der Link ist 1 Stunde gültig. Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.',
+    },
+    verifyEmail: {
+      subject: 'E-Mail-Adresse bestätigen — Heilige Schrift',
+      greeting: (name) => `Guten Tag ${name},`,
+      intro:
+        'vielen Dank für Ihre Registrierung. Bestätigen Sie Ihre E-Mail-Adresse, indem Sie den folgenden Link öffnen:',
+      outro:
+        'Der Link ist 1 Stunde gültig. Wenn Sie sich nicht auf dieser Website registriert haben, können Sie diese E-Mail ignorieren.',
+    },
+  },
+  pt: {
+    resetPassword: {
+      subject: 'Redefina sua senha — Bíblia Sagrada',
+      greeting: (name) => `Olá, ${name}!`,
+      intro:
+        'Recebemos um pedido para redefinir a senha da sua conta. Abra o link abaixo para criar uma nova senha:',
+      outro: 'O link é válido por 1 hora. Se você não fez esse pedido, pode ignorar esta mensagem.',
+    },
+    verifyEmail: {
+      subject: 'Confirme seu e-mail — Bíblia Sagrada',
+      greeting: (name) => `Olá, ${name}!`,
+      intro: 'Obrigado por se cadastrar. Confirme seu e-mail abrindo o link abaixo:',
+      outro:
+        'O link é válido por 1 hora. Se você não se cadastrou neste site, pode ignorar esta mensagem.',
+    },
+  },
 };
 
 function getRequestLocale(request?: Request): Locale {

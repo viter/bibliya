@@ -1,0 +1,555 @@
+{
+  "Site": {
+    "name": "Heilige Schrift",
+    "description": "Die Heilige Schrift in der Übersetzung von Allioli und Arndt",
+    "translation": "Übersetzung von Allioli und Arndt"
+  },
+  "Common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "close": "Schließen",
+    "send": "Senden"
+  },
+  "Nav": {
+    "search": "Suchen",
+    "quotes": "Zitate",
+    "myQuotes": "Meine Zitate",
+    "home": "Zurück zur Startseite",
+    "palette": "Farbschema",
+    "theme": "Design",
+    "language": "Sprache",
+    "help": "Hilfe",
+    "feedback": "Feedback",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden ({name})"
+  },
+  "Palettes": {
+    "parchment": "Warmes Pergament",
+    "slate": "Schiefer",
+    "forest": "Waldpergament",
+    "verdigris": "Grünspan",
+    "midnight": "Mitternachtsfeder",
+    "byzantine": "Byzanz",
+    "indigo": "Abendindigo",
+    "rose": "Rosa Handschrift",
+    "ink": "Tinte und Papier",
+    "olive": "Olivgrünes Skriptorium"
+  },
+  "Testaments": {
+    "sz": "Altes Testament",
+    "nz": "Neues Testament"
+  },
+  "BookGroups": {
+    "pentateuch": "Pentateuch:",
+    "historical": "Geschichtsbücher:",
+    "poetic": "Poetische Bücher:",
+    "prophets": "Propheten:",
+    "gospels": "Evangelien:",
+    "letters": "Briefe:",
+    "paul": "Paulus:",
+    "peter": "Petrus:",
+    "john": "Johannes:"
+  },
+  "BookPage": {
+    "description": "{title} — {testament}. Online lesen in der Übersetzung von Allioli und Arndt."
+  },
+  "Texts": {
+    "label": "Bibeltext",
+    "la": "Latein",
+    "he": "Hebräisch",
+    "el": "Griechisch",
+    "masoretic": "Masoretischer Text",
+    "modified": "Editorische Zeichen entfernt, Zählung angepasst.",
+    "download": "Diesen Text herunterladen"
+  },
+  "Search": {
+    "title": "Suche",
+    "submit": "Suchen",
+    "required": "Geben Sie das gesuchte Wort oder die gesuchte Wendung ein.",
+    "tooShort": "Der Suchbegriff muss mindestens 3 Zeichen lang sein.",
+    "tooLong": "Der Suchbegriff ist zu lang.",
+    "results": "Suchergebnisse",
+    "noResults": "Zu „{query}“ wurde nichts gefunden. Prüfen Sie die Schreibweise oder versuchen Sie es mit anderen Wörtern oder einer breiteren Suche.",
+    "pages": "Ergebnisseiten",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "page": "Seite {page}"
+  },
+  "Quotes": {
+    "title": "Meine Zitate",
+    "emptyFiltered": "In den ausgewählten Kategorien gibt es keine Zitate.",
+    "empty": "Sie haben noch keine Zitate.",
+    "copy": "Kopieren",
+    "create": "Zitat erstellen",
+    "newQuote": "Neues Zitat",
+    "copyQuote": "Zitat kopieren",
+    "deleteQuote": "Zitat löschen",
+    "confirmDeleteQuote": "Dieses Zitat löschen?",
+    "categories": "Kategorien",
+    "quoteCategories": "Kategorien des Zitats",
+    "noCategories": "Keine Kategorien",
+    "uncategorized": "Ohne Kategorie",
+    "addCategory": "Kategorie hinzufügen",
+    "newCategory": "Neue Kategorie",
+    "editCategory": "Kategorie bearbeiten",
+    "editCategories": "Kategorien bearbeiten",
+    "finishEditing": "Bearbeitung beenden",
+    "deleteCategory": "Kategorie löschen",
+    "confirmDeleteCategory": "Die Kategorie „{name}“ löschen?",
+    "cannotDeleteCategory": "Löschen nicht möglich: Diese Kategorie enthält Zitate",
+    "errors": {
+      "createCategoryFailed": "Die Kategorie konnte nicht erstellt werden.",
+      "categoryNameRequired": "Geben Sie einen Namen für die Kategorie ein.",
+      "duplicateCategory": "Eine Kategorie mit diesem Namen gibt es bereits.",
+      "quoteTextRequired": "Geben Sie den Text des Zitats ein.",
+      "quoteNotFound": "Das Zitat wurde nicht gefunden.",
+      "categoryNotEmpty": "Eine Kategorie, die Zitate enthält, kann nicht gelöscht werden."
+    }
+  },
+  "Auth": {
+    "signInTitle": "Anmelden",
+    "signUpTitle": "Registrieren",
+    "resetTitle": "Passwort zurücksetzen",
+    "forgotTitle": "Passwort vergessen",
+    "or": "oder",
+    "google": "Weiter mit Google",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "forgotPassword": "Passwort vergessen?",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "noAccount": "Sie haben noch kein Konto?",
+    "haveAccount": "Sie haben bereits ein Konto?",
+    "rememberedPassword": "Ihr Passwort ist Ihnen wieder eingefallen?",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "nameTooShort": "Der Name muss mindestens 2 Zeichen lang sein.",
+    "nameTooLong": "Der Name ist zu lang.",
+    "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "passwordRequired": "Geben Sie Ihr Passwort ein.",
+    "passwordTooShort": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "emailNotVerified": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Wir haben Ihnen einen neuen Bestätigungslink geschickt.",
+    "signInFailed": "Die Anmeldung ist fehlgeschlagen. Prüfen Sie Ihre Angaben und versuchen Sie es erneut.",
+    "signUpFailed": "Das Konto konnte nicht erstellt werden. Versuchen Sie es erneut.",
+    "genericError": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+    "resetFailed": "Das Passwort konnte nicht zurückgesetzt werden. Versuchen Sie es erneut.",
+    "confirmEmailTitle": "Bestätigen Sie Ihre E-Mail-Adresse",
+    "confirmEmailText": "Wir haben Ihnen einen Bestätigungslink per E-Mail geschickt. Öffnen Sie ihn, um die Registrierung abzuschließen.",
+    "checkEmailTitle": "Sehen Sie in Ihr Postfach",
+    "checkEmailText": "Falls diese E-Mail-Adresse registriert ist, haben wir einen Link zum Zurücksetzen des Passworts dorthin geschickt.",
+    "forgotText": "Geben Sie Ihre E-Mail-Adresse ein, und wir schicken Ihnen einen Link zum Zurücksetzen des Passworts.",
+    "sendLink": "Link senden",
+    "linkInvalidTitle": "Ungültiger Link",
+    "linkInvalidText": "Dieser Link zum Zurücksetzen des Passworts ist ungültig oder abgelaufen.",
+    "requestNewLink": "Neuen Link anfordern",
+    "passwordChangedTitle": "Passwort geändert",
+    "passwordChangedText": "Sie werden zur Anmeldung weitergeleitet...",
+    "saveNewPassword": "Neues Passwort speichern"
+  },
+  "Feedback": {
+    "title": "Feedback",
+    "name": "Name (optional)",
+    "email": "E-Mail-Adresse für eine Antwort (optional)",
+    "message": "Nachricht",
+    "thanks": "Vielen Dank!",
+    "sent": "Ihre Nachricht wurde gesendet.",
+    "errors": {
+      "confirmHuman": "Bestätigen Sie, dass Sie kein Roboter sind.",
+      "invalid": "Prüfen Sie Ihre Angaben.",
+      "invalidEmail": "Die E-Mail-Adresse ist ungültig.",
+      "messageTooShort": "Die Nachricht muss mindestens 10 Zeichen lang sein.",
+      "messageTooLong": "Die Nachricht ist zu lang.",
+      "robotCheckFailed": "Wir konnten nicht bestätigen, dass Sie kein Roboter sind. Versuchen Sie es erneut.",
+      "sendFailed": "Ihre Nachricht konnte nicht gesendet werden. Versuchen Sie es später erneut."
+    }
+  },
+  "Cookies": {
+    "text": "Diese Website verwendet Analyse-Cookies, die helfen, sie zu verbessern. Sie können sie akzeptieren oder ablehnen.",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen"
+  },
+  "NotFound": {
+    "text": "Seite nicht gefunden.",
+    "home": "Zur Startseite"
+  },
+  "Help": {
+    "title": "Hilfe",
+    "description": "So lesen, suchen und speichern Sie Zitate auf der Website der Heiligen Schrift"
+  },
+  "Books": {
+    "but": {
+      "title": "Genesis",
+      "full": "Genesis",
+      "short": "Gen"
+    },
+    "vyh": {
+      "title": "Exodus",
+      "full": "Exodus",
+      "short": "Ex"
+    },
+    "lev": {
+      "title": "Levitikus",
+      "full": "Levitikus",
+      "short": "Lev"
+    },
+    "chs": {
+      "title": "Numeri",
+      "full": "Numeri",
+      "short": "Num"
+    },
+    "vtz": {
+      "title": "Deuteronomium",
+      "full": "Deuteronomium",
+      "short": "Dtn"
+    },
+    "nav": {
+      "title": "Josua",
+      "full": "Josua",
+      "short": "Jos"
+    },
+    "sud": {
+      "title": "Richter",
+      "full": "Richter",
+      "short": "Ri"
+    },
+    "rut": {
+      "title": "Rut",
+      "full": "Rut",
+      "short": "Rut"
+    },
+    "sam1": {
+      "title": "1 Samuel",
+      "full": "1 Samuel",
+      "short": "1 Sam"
+    },
+    "sam2": {
+      "title": "2 Samuel",
+      "full": "2 Samuel",
+      "short": "2 Sam"
+    },
+    "car1": {
+      "title": "1 Könige",
+      "full": "1 Könige",
+      "short": "1 Kön"
+    },
+    "car2": {
+      "title": "2 Könige",
+      "full": "2 Könige",
+      "short": "2 Kön"
+    },
+    "hr1": {
+      "title": "1 Chronik",
+      "full": "1 Chronik",
+      "short": "1 Chr"
+    },
+    "hr2": {
+      "title": "2 Chronik",
+      "full": "2 Chronik",
+      "short": "2 Chr"
+    },
+    "ezry": {
+      "title": "Esra",
+      "full": "Esra",
+      "short": "Esra"
+    },
+    "neem": {
+      "title": "Nehemia",
+      "full": "Nehemia",
+      "short": "Neh"
+    },
+    "tov": {
+      "title": "Tobit",
+      "full": "Tobit",
+      "short": "Tob"
+    },
+    "jdt": {
+      "title": "Judit",
+      "full": "Judit",
+      "short": "Jdt"
+    },
+    "est": {
+      "title": "Ester",
+      "full": "Ester",
+      "short": "Est"
+    },
+    "mak1": {
+      "title": "1 Makkabäer",
+      "full": "1 Makkabäer",
+      "short": "1 Makk"
+    },
+    "mak2": {
+      "title": "2 Makkabäer",
+      "full": "2 Makkabäer",
+      "short": "2 Makk"
+    },
+    "iov": {
+      "title": "Ijob",
+      "full": "Ijob",
+      "short": "Ijob"
+    },
+    "psal": {
+      "title": "Psalmen",
+      "full": "Psalmen",
+      "short": "Ps"
+    },
+    "pryp": {
+      "title": "Sprichwörter",
+      "full": "Sprichwörter",
+      "short": "Spr"
+    },
+    "prp": {
+      "title": "Kohelet",
+      "full": "Kohelet",
+      "short": "Koh"
+    },
+    "pisn": {
+      "title": "Hoheslied",
+      "full": "Hoheslied",
+      "short": "Hld"
+    },
+    "mudr": {
+      "title": "Weisheit",
+      "full": "Weisheit",
+      "short": "Weish"
+    },
+    "syr": {
+      "title": "Jesus Sirach",
+      "full": "Jesus Sirach",
+      "short": "Sir"
+    },
+    "isaj": {
+      "title": "Jesaja",
+      "full": "Jesaja",
+      "short": "Jes"
+    },
+    "jer": {
+      "title": "Jeremia",
+      "full": "Jeremia",
+      "short": "Jer"
+    },
+    "pla": {
+      "title": "Klagelieder",
+      "full": "Klagelieder",
+      "short": "Klgl"
+    },
+    "var": {
+      "title": "Baruch",
+      "full": "Baruch",
+      "short": "Bar"
+    },
+    "lyst": {
+      "title": "Brief des Jeremia",
+      "full": "Brief des Jeremia",
+      "short": "BrJer"
+    },
+    "jez": {
+      "title": "Ezechiel",
+      "full": "Ezechiel",
+      "short": "Ez"
+    },
+    "dan": {
+      "title": "Daniel",
+      "full": "Daniel",
+      "short": "Dan"
+    },
+    "osija": {
+      "title": "Hosea",
+      "full": "Hosea",
+      "short": "Hos"
+    },
+    "joil": {
+      "title": "Joel",
+      "full": "Joel",
+      "short": "Joel"
+    },
+    "amos": {
+      "title": "Amos",
+      "full": "Amos",
+      "short": "Am"
+    },
+    "avd": {
+      "title": "Obadja",
+      "full": "Obadja",
+      "short": "Obd"
+    },
+    "jona": {
+      "title": "Jona",
+      "full": "Jona",
+      "short": "Jona"
+    },
+    "mih": {
+      "title": "Micha",
+      "full": "Micha",
+      "short": "Mi"
+    },
+    "naum": {
+      "title": "Nahum",
+      "full": "Nahum",
+      "short": "Nah"
+    },
+    "avak": {
+      "title": "Habakuk",
+      "full": "Habakuk",
+      "short": "Hab"
+    },
+    "sof": {
+      "title": "Zefanja",
+      "full": "Zefanja",
+      "short": "Zef"
+    },
+    "agg": {
+      "title": "Haggai",
+      "full": "Haggai",
+      "short": "Hag"
+    },
+    "zah": {
+      "title": "Sacharja",
+      "full": "Sacharja",
+      "short": "Sach"
+    },
+    "mal": {
+      "title": "Maleachi",
+      "full": "Maleachi",
+      "short": "Mal"
+    },
+    "mat": {
+      "title": "Matthäus",
+      "full": "Evangelium nach Matthäus",
+      "short": "Mt"
+    },
+    "mar": {
+      "title": "Markus",
+      "full": "Evangelium nach Markus",
+      "short": "Mk"
+    },
+    "luk": {
+      "title": "Lukas",
+      "full": "Evangelium nach Lukas",
+      "short": "Lk"
+    },
+    "ioan": {
+      "title": "Johannes",
+      "full": "Evangelium nach Johannes",
+      "short": "Joh"
+    },
+    "dij": {
+      "title": "Apostelgeschichte",
+      "full": "Apostelgeschichte",
+      "short": "Apg"
+    },
+    "rym": {
+      "title": "Römer",
+      "full": "Brief des Paulus an die Römer",
+      "short": "Röm"
+    },
+    "kor1": {
+      "title": "1 Korinther",
+      "full": "Erster Brief des Paulus an die Korinther",
+      "short": "1 Kor"
+    },
+    "kor2": {
+      "title": "2 Korinther",
+      "full": "Zweiter Brief des Paulus an die Korinther",
+      "short": "2 Kor"
+    },
+    "gal": {
+      "title": "Galater",
+      "full": "Brief des Paulus an die Galater",
+      "short": "Gal"
+    },
+    "efes": {
+      "title": "Epheser",
+      "full": "Brief des Paulus an die Epheser",
+      "short": "Eph"
+    },
+    "fyl": {
+      "title": "Philipper",
+      "full": "Brief des Paulus an die Philipper",
+      "short": "Phil"
+    },
+    "kol": {
+      "title": "Kolosser",
+      "full": "Brief des Paulus an die Kolosser",
+      "short": "Kol"
+    },
+    "sol1": {
+      "title": "1 Thessalonicher",
+      "full": "Erster Brief des Paulus an die Thessalonicher",
+      "short": "1 Thess"
+    },
+    "sol2": {
+      "title": "2 Thessalonicher",
+      "full": "Zweiter Brief des Paulus an die Thessalonicher",
+      "short": "2 Thess"
+    },
+    "tym1": {
+      "title": "1 Timotheus",
+      "full": "Erster Brief des Paulus an Timotheus",
+      "short": "1 Tim"
+    },
+    "tym2": {
+      "title": "2 Timotheus",
+      "full": "Zweiter Brief des Paulus an Timotheus",
+      "short": "2 Tim"
+    },
+    "tyt": {
+      "title": "Titus",
+      "full": "Brief des Paulus an Titus",
+      "short": "Tit"
+    },
+    "flm": {
+      "title": "Philemon",
+      "full": "Brief des Paulus an Philemon",
+      "short": "Phlm"
+    },
+    "evr": {
+      "title": "Hebräer",
+      "full": "Brief an die Hebräer",
+      "short": "Hebr"
+    },
+    "jak": {
+      "title": "Jakobus",
+      "full": "Brief des Jakobus",
+      "short": "Jak"
+    },
+    "pet1": {
+      "title": "1 Petrus",
+      "full": "Erster Brief des Petrus",
+      "short": "1 Petr"
+    },
+    "pet2": {
+      "title": "2 Petrus",
+      "full": "Zweiter Brief des Petrus",
+      "short": "2 Petr"
+    },
+    "iva1": {
+      "title": "1 Johannes",
+      "full": "Erster Brief des Johannes",
+      "short": "1 Joh"
+    },
+    "iva2": {
+      "title": "2 Johannes",
+      "full": "Zweiter Brief des Johannes",
+      "short": "2 Joh"
+    },
+    "iva3": {
+      "title": "3 Johannes",
+      "full": "Dritter Brief des Johannes",
+      "short": "3 Joh"
+    },
+    "jud": {
+      "title": "Judas",
+      "full": "Brief des Judas",
+      "short": "Jud"
+    },
+    "odkr": {
+      "title": "Offenbarung",
+      "full": "Offenbarung des Johannes",
+      "short": "Offb"
+    }
+  }
+}
