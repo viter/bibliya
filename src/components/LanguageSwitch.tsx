@@ -4,9 +4,15 @@ import { useLocale, useTranslations } from 'next-intl';
 import { CheckIcon } from 'lucide-react';
 import { useAnchoredMenu } from '@/hooks/use-anchored-menu';
 import { getPathname, usePathname } from '@/i18n/navigation';
-import { localeLabels, locales } from '@/i18n/config';
+import { LOCALE_COOKIE, localeLabels, locales, type Locale } from '@/i18n/config';
 
 const MENU_WIDTH = 176;
+const ONE_YEAR = 60 * 60 * 24 * 365;
+
+// Set before the page changes, so the proxy already sees the new choice.
+function rememberLocale(locale: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
+}
 
 /**
  * Lists the current page in every language. Plain <a> links on purpose: the full page load
@@ -44,6 +50,7 @@ export default function LanguageSwitch() {
                 aria-current={item === locale ? 'true' : undefined}
                 onClick={(e) => {
                   setOpen(false);
+                  rememberLocale(item);
                   if (item === locale) e.preventDefault();
                 }}
                 className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-popover-foreground hover:bg-accent"

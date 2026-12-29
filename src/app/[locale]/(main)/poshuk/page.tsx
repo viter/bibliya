@@ -1,4 +1,5 @@
 import SearchPagination from '@/components/Search/SearchPagination';
+import TextCredit from '@/components/TextCredit';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { splitMatches } from '@/lib/fold-accents';
 import { prisma } from '@/lib/prisma';
@@ -185,6 +186,7 @@ export default async function PoshukPage(props: SearchParamsProps): Promise<JSX.
             </div>
           ))}
           <SearchPagination page={page} pageCount={pageCount} query={query} />
+          {groups.length > 0 && <TextCredit className="pb-4" />}
         </ScrollArea>
       </div>
     </div>

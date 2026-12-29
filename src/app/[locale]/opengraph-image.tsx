@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { OG_SIZE, renderOgImage } from '@/lib/og-image';
 
-export const alt = 'Святе Письмо · Holy Bible · Sagrada Biblia · Sainte Bible';
+export const alt = 'Святе Письмо · Holy Bible · Sagrada Biblia · Sainte Bible · Sacra Bibbia · Heilige Schrift · Bíblia Sagrada';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 

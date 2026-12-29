@@ -72,6 +72,7 @@ export default function CreateQuoteForm({ text, allKatehoriyi }: CreateQuoteForm
     <div className="p-4">
       <h2 className="text-lg font-semibold text-foreground mb-3">{t('newQuote')}</h2>
       <textarea
+        dir="auto"
         value={value}
         onChange={(e) => {
           setValue(e.target.value);

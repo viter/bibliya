@@ -54,6 +54,15 @@
   "BookPage": {
     "description": "{title} — {testament}. Read online in the Douay-Rheims translation."
   },
+  "Texts": {
+    "label": "Bible text",
+    "la": "Latin",
+    "he": "Hebrew",
+    "el": "Greek",
+    "masoretic": "Masoretic Text",
+    "modified": "Editorial marks removed, numbering adapted.",
+    "download": "Download this text"
+  },
   "Search": {
     "title": "Search",
     "submit": "Search",

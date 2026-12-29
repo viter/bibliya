@@ -87,6 +87,19 @@ export default function DopomohaEn(): JSX.Element {
             the menu.
           </p>
         </Block>
+
+        <Block title="Latin, Greek and Hebrew">
+          <p>
+            You can also read every book in <strong>Latin</strong> (the Vulgate) and{' '}
+            <strong>Greek</strong> (the Septuagint and the New Testament), and the books of the
+            Hebrew Bible in <strong>Hebrew</strong>. Open a book, click the open book icon at the
+            top and choose a text: the same chapter opens.
+          </p>
+          <p>
+            Chapter and verse numbers differ in places in these texts. Search only covers the
+            translation in the site’s current language.
+          </p>
+        </Block>
       </Section>
 
       <Section id="poshuk" title="Search">
@@ -143,7 +156,8 @@ export default function DopomohaEn(): JSX.Element {
         </Bullets>
         <p>
           The button next to them shows the current language, such as <Ui>EN</Ui>. Click it and
-          choose another language to open the same page in that language.
+          choose another language to open the same page in that language. The site first opens in
+          your browser’s language and then remembers your choice.
         </p>
         <p>
           When you’re reading a book on a phone, all of these buttons are inside the chapter menu

@@ -1,6 +1,7 @@
 'use client';
 
 import { Data } from '@/lib/types';
+import type { TextLang } from '@/lib/texts';
 import type { KnyhaSlug } from '@/utils/knyhy';
 import { MOBILE_WINDOW_WIDTH } from '@/lib/constants';
 import Chapters from '@/components/Chapters';
@@ -15,6 +16,7 @@ import clsx from 'clsx';
 
 type KnyhaParams = {
   knyha: KnyhaSlug;
+  text: TextLang;
   data: Data[];
 };
 
@@ -25,7 +27,7 @@ type ScrollerArgs = {
   contentsDiv: HTMLDivElement | null;
 };
 
-export default function Knyha({ knyha, data }: KnyhaParams) {
+export default function Knyha({ knyha, text, data }: KnyhaParams) {
   const contentsRef = useRef<HTMLDivElement>(null);
   const chaptersRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -81,11 +83,23 @@ export default function Knyha({ knyha, data }: KnyhaParams) {
 
     if (!hasScrolledToVerseRef.current) {
       const hash = window.location.hash.slice(1);
-      if (hash.startsWith('verse_')) {
+      // "#verse_<id>_<verse>" comes from the search results, "#rozdil-<number>" from the text menu
+      const chapterEl = hash.startsWith('rozdil-')
+        ? chaptersDiv?.querySelector(`[data-rozdil="${CSS.escape(hash.slice('rozdil-'.length))}"]`)
+        : null;
+      const chapterId = hash.startsWith('verse_')
+        ? hash.split('_')[1]
+        : chapterEl?.id.split('_')[1];
+      if (chapterId) {
         hasScrolledToVerseRef.current = true;
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (chapterEl) {
+          scrollToChapter(chapterId);
+          // the text may still move while its fonts load
+          document.fonts.ready.then(() => scrollToChapter(chapterId));
+        } else {
+          document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
 
-        const chapterId = hash.split('_')[1];
         currentItem.current = `rozdil_${chapterId}`;
 
         const activeItem = contentsDiv?.querySelector(`#item_${chapterId}`);
@@ -185,10 +199,17 @@ export default function Knyha({ knyha, data }: KnyhaParams) {
 
   return (
     <div className="flex flex-col overflow-hidden h-dvh pb-4">
-      <KnyhaHeader knyha={knyha} onClick={onClick} />
+      <KnyhaHeader knyha={knyha} text={text} onClick={onClick} />
       <div className="flex flex-1 min-h-0">
         <Contents data={data} ref={contentsRef} onChapterClick={scrollToChapter} />
-        <Chapters data={data} ref={chaptersRef} onTouchStart={touchStart} onTouchEnd={touchEnd} />
+        <Chapters
+          knyha={knyha}
+          text={text}
+          data={data}
+          ref={chaptersRef}
+          onTouchStart={touchStart}
+          onTouchEnd={touchEnd}
+        />
       </div>
       <SelectionToolbar containerRef={chaptersRef} data={data} knyha={knyha} />
       <div className={clsx(showMenu ? '' : 'invisible fixed')}>
